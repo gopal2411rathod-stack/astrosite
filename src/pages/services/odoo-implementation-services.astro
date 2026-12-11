@@ -1,0 +1,755 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Icon from "../../components/Icon.astro";
+import Faq from "../../components/Faq.astro";
+import { serviceBySlug } from "../../data/navigation";
+import { odooServiceDetails, toTopics } from "../../data/odooServiceDetails";
+
+export const prerender = true;
+
+const page = serviceBySlug("odoo-implementation-services");
+const detail = odooServiceDetails[page.slug]!;
+const path = "/services/odoo-implementation-services/";
+const url = new URL(path, Astro.site!);
+const contact = "/contact-us/?service=" + encodeURIComponent(page.title);
+const schema = {
+  "@type": "Service",
+  "@id": url.href + "#service",
+  name: page.title,
+  serviceType: "Odoo ERP implementation",
+  description: detail.overview,
+  url: url.href,
+  mainEntityOfPage: { "@id": url.href + "#webpage" },
+  provider: { "@id": new URL("/#organization", url).href },
+};
+const sectionLinks = [
+  ["implementation-scope", "Services"],
+  ["implementation-process", "Process"],
+  ["odoo-modules", "Modules"],
+  ["odoo-editions", "Editions"],
+  ["implementation-cost", "Timeline and cost"],
+  ["implementation-faq", "FAQs"],
+];
+const modules = [
+  [
+    "CRM",
+    "Lead capture, pipeline stages, activities and handoff from opportunity to quotation.",
+  ],
+  [
+    "Sales",
+    "Quotations, pricelists, sales orders, fulfillment handoffs and invoicing rules.",
+  ],
+  [
+    "Inventory",
+    "Warehouses, locations, replenishment, stock counts, transfers and lot or serial tracking where needed.",
+  ],
+  [
+    "Accounting",
+    "Journals, chart of accounts, opening balances, taxes and reconciliation for the applicable edition and localization.",
+  ],
+  [
+    "Purchase",
+    "Requests for quotation, vendor pricing, purchase orders, receipts and controls for vendor bills.",
+  ],
+  [
+    "Manufacturing",
+    "Bills of materials, manufacturing orders, component availability and work orders where required.",
+  ],
+  [
+    "HR",
+    "Employee records, time off and approval roles. Scope payroll separately by country and edition.",
+  ],
+  [
+    "Project",
+    "Project templates, tasks, milestones, timesheets and billing handoffs where applicable.",
+  ],
+  [
+    "eCommerce",
+    "Product catalog, cart, checkout, payments and delivery settings linked to sales and inventory.",
+  ],
+];
+const industries = [
+  [
+    "Manufacturing",
+    "Pilot a bill of materials, component issue, production order and finished-goods receipt. Include rework or scrap in the test if either affects stock and costs.",
+    "/industries/manufacturing/",
+  ],
+  [
+    "Retail",
+    "Link store or point-of-sale activity to replenishment and inventory. Test a return and check the effect on stock and end-of-day totals.",
+    "/industries/retail/",
+  ],
+  [
+    "Wholesale and distribution",
+    "Configure customer pricelists, reordering and warehouse routes. Validate partial shipments, backorders and credit notes before expanding the rollout.",
+    "/industries/logistics/",
+  ],
+  [
+    "Healthcare operations",
+    "Scope back-office purchasing, inventory and approvals, including supply traceability where required. Define interfaces and access boundaries for any separate clinical system.",
+    "/industries/healthcare/",
+  ],
+  [
+    "Real estate",
+    "Connect enquiry follow-up, sales activity and billing where those processes fit the existing property systems. Test how leads are assigned and contracts reach finance.",
+    "/industries/real-estate/",
+  ],
+  [
+    "eCommerce",
+    "Align product variants, stock availability and pricing across channels. Run an order from checkout to dispatch, then process a return and refund.",
+    "/services/odoo-ecommerce-development/",
+  ],
+];
+const editions = [
+  [
+    "Licensing",
+    "Open-source core.",
+    "Licensed edition built on the Community core. Review the applicable subscription and terms.",
+  ],
+  [
+    "Apps and features",
+    "Evaluate core apps and any third-party modules required for your workflow.",
+    "Evaluate additional apps and features such as Studio and comprehensive accounting against your specific needs.",
+  ],
+  [
+    "Hosting and extensions",
+    "Plan self-hosting or managed infrastructure and assign responsibility for backups and upgrades.",
+    "Compare Odoo Online, Odoo.sh and self-hosting. Assess Odoo.sh or self-hosting for custom server addons.",
+  ],
+  [
+    "Lifecycle costs",
+    "Budget for hosting, maintenance, third-party modules and upgrade work where applicable.",
+    "Budget for the subscription, hosting as applicable, implementation and maintenance of your extensions.",
+  ],
+];
+const challenges = [
+  [
+    "Unclear ownership",
+    "Give every critical workflow and data set a named owner who can resolve disagreements and approve the release.",
+  ],
+  [
+    "Inconsistent legacy data",
+    "Detect duplicate identifiers, missing product references and unit-of-measure mismatches before the trial load. Reconcile source and target totals.",
+  ],
+  [
+    "Customization expands the project",
+    "Document the gap and demonstrate the standard workflow first. Estimate the build, testing and upgrade effort before accepting the change.",
+  ],
+  [
+    "Users encounter exceptions at launch",
+    "Test an ordinary transaction and its exceptions. Include partial receipts, rejected approvals and returns using the roles that handle them in production.",
+  ],
+  [
+    "Cutover runs beyond its window",
+    "Time a full rehearsal. Identify the point at which the team must proceed or recover, who makes that decision and how transactions would be re-entered.",
+  ],
+  [
+    "Systems disagree after synchronization",
+    "Assign a source of truth for each shared record and provide a way to identify, retry and reconcile failed exchanges.",
+  ],
+];
+---
+
+<Layout
+  title={detail.title + " | Hegrix"}
+  description={detail.description}
+  path={path}
+  schema={schema}
+  breadcrumbParent={{ name: "Odoo Services", path: "/services/odoo/" }}
+  breadcrumbLabel={page.title}
+>
+  <section class="page-hero">
+    <div class="container detail-hero-grid">
+      <div>
+        <h1>Odoo Implementation Services</h1>
+        <p class="lead">
+          Bring sales, inventory and finance into a rollout your team can test
+          before go-live.
+        </p>
+        <p class="hero-description">{detail.overview}</p>
+        <div class="hero-actions">
+          <a class="button" href={contact} data-event="consultation_click">
+            Get an Odoo implementation consultation <Icon size={17} />
+          </a>
+          <a class="button button-ghost" href="#implementation-process">
+            See the rollout process
+          </a>
+        </div>
+      </div>
+      <img
+        class="hero-image"
+        src="/images/odoo-implementation-hero-640.webp"
+        width="640"
+        height="640"
+        fetchpriority="high"
+        alt="Four people reviewing an Odoo dashboard on a laptop in a meeting room"
+      />
+    </div>
+  </section>
+
+  <nav class="section-links" aria-label="On this page">
+    <ul class="container" role="list">
+      {sectionLinks.map(([id, label]) => (
+        <li>
+          <a href={"#" + id}>{label}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <section class="section">
+    <div class="container split-section">
+      <div>
+        <h2>What is Odoo implementation?</h2>
+        <p class="section-copy">
+          Odoo implementation is the work of putting Odoo ERP into operational
+          use. It includes selecting and configuring apps, migrating required
+          data, connecting systems, testing business workflows, training users
+          and launching with a support plan.
+        </p>
+      </div>
+      <div>
+        <h2>When does a business need an ERP rollout?</h2>
+        <p class="section-copy">
+          A rollout is worth evaluating when teams repeatedly enter the same
+          order, reconcile conflicting stock figures or spend too long
+          assembling reports from spreadsheets. Start by identifying which
+          handoff causes the most rework and what has to be true when the new
+          workflow goes live.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section soft-section" id="implementation-scope">
+    <div class="container">
+      <div class="section-heading">
+        <h2>What do Hegrix’s Odoo implementation services include?</h2>
+        <p>
+          We scope the rollout around the transactions and roles that must work
+          on day one. The engagement can cover requirements through go-live
+          support.
+        </p>
+      </div>
+      <div class="card-grid">
+        {detail.scope.map(([title, text]) => (
+          <article class="feature-card">
+            <span class="icon-box">
+              <Icon name="check" size={20} />
+            </span>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </article>
+        ))}
+      </div>
+      <p class="section-copy">
+        Explore{" "}
+        <a class="text-link" href="/services/odoo-consulting-services/">
+          Odoo consulting for fit-gap analysis
+        </a>
+        ,
+        <a class="text-link" href="/services/odoo-customization-services/">
+          Odoo customization for workflow gaps
+        </a>
+        , or
+        <a class="text-link" href="/services/odoo-multi-platform-integration/">
+          Odoo integration for retained systems
+        </a>
+        .
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="implementation-process">
+    <div class="container split-section process-layout">
+      <div>
+        <h2>How does the Odoo implementation process work?</h2>
+        <p class="section-copy">
+          Hegrix starts with discovery and release design, then configures the
+          apps and rehearses data migration. Business users approve tested
+          workflows before cutover. After launch, the team verifies live
+          operations and hands over support.
+        </p>
+        <aside class="feature-card pilot">
+          <h3>Example rollout for a distributor</h3>
+          <p>{detail.example}</p>
+        </aside>
+        <p class="section-copy">
+          See how{" "}
+          <a class="text-link" href="/services/odoo-migration-services/">
+            Odoo data migration
+          </a>{" "}
+          and
+          <a class="text-link" href="/services/odoo-training-services/">
+            role-based user training
+          </a>{" "}
+          fit into the rollout.
+        </p>
+      </div>
+      <ol class="timeline" role="list">
+        {detail.delivery.map(([title, text], index) => (
+          <li>
+            <span class="step" aria-hidden="true">
+              {index + 1}
+            </span>
+            <div>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section soft-section" id="odoo-modules">
+    <div class="container">
+      <div class="section-heading">
+        <h2>Which Odoo modules should you implement first?</h2>
+        <p>
+          Start with the smallest group of apps that completes an essential
+          workflow. For a distributor, that could mean Sales, Purchase and
+          Inventory with an agreed accounting handoff. A manufacturer might add
+          Manufacturing when component consumption and production receipts are
+          part of the first release.
+        </p>
+      </div>
+      <div class="card-grid">
+        {modules.map(([name, uses]) => (
+          <article class="feature-card">
+            <h3>{name}</h3>
+            <p>{uses}</p>
+          </article>
+        ))}
+      </div>
+      <p class="section-copy">
+        Confirm the exact features for your version, edition, subscription and
+        country. Review{" "}
+        <a
+          class="text-link"
+          href="https://www.odoo.com/documentation/19.0/applications/finance/fiscal_localizations.html"
+        >
+          Odoo’s fiscal localizations
+        </a>{" "}
+        with your finance team.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split-section">
+      <div>
+        <h2>What can Odoo ERP improve?</h2>
+        <p class="section-copy">
+          Connected records give sales, warehouse and finance teams a shared
+          view of a transaction. Standard workflows let teams automate selected
+          handoffs and add more apps, sites or companies as operating needs
+          grow.
+        </p>
+      </div>
+      <ul class="list-rows">
+        <li>
+          <Icon name="check" size={18} />
+          <span>
+            <strong>Shared data.</strong> Use consistent customer, product and
+            vendor records across the teams that depend on them.
+          </span>
+        </li>
+        <li>
+          <Icon name="check" size={18} />
+          <span>
+            <strong>Fewer manual handoffs.</strong> Link confirmed orders to
+            stock operations and make fulfillment status visible to the
+            invoicing team.
+          </span>
+        </li>
+        <li>
+          <Icon name="check" size={18} />
+          <span>
+            <strong>Operational visibility.</strong> Track signals such as time
+            from order to dispatch, stock adjustments and unresolved exceptions
+            against your own baseline.
+          </span>
+        </li>
+        <li>
+          <Icon name="check" size={18} />
+          <span>
+            <strong>Repeatable rollout.</strong> Document roles and
+            configuration so a tested workflow can be adapted for another site
+            or company.
+          </span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section soft-section" id="industries">
+    <div class="container">
+      <div class="section-heading">
+        <h2>Odoo implementation by industry</h2>
+        <p>
+          Choose a pilot workflow that reflects how your business takes orders,
+          moves inventory or bills customers. These scenarios show what to
+          validate during rollout.
+        </p>
+      </div>
+      <div class="card-grid">
+        {industries.map(([name, example, href]) => (
+          <article class="feature-card">
+            <h3>{name}</h3>
+            <p>{example}</p>
+            <a class="text-link" href={href}>
+              Explore {name.toLowerCase()} solutions <Icon size={16} />
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="odoo-editions">
+    <div class="container">
+      <div class="section-heading">
+        <h2>Odoo Community vs. Enterprise implementation</h2>
+        <p>
+          Odoo Community is the open-source core. Enterprise is the licensed
+          edition with additional apps and features. Compare the editions using
+          the exact transactions, reporting, hosting and support your team
+          needs.
+        </p>
+      </div>
+      <div
+        class="table-scroll"
+        role="region"
+        tabindex="0"
+        aria-label="Odoo edition comparison"
+      >
+        <table>
+          <caption>Implementation decisions by Odoo edition</caption>
+          <thead>
+            <tr>
+              <th scope="col">Decision</th>
+              <th scope="col">Odoo Community</th>
+              <th scope="col">Odoo Enterprise</th>
+            </tr>
+          </thead>
+          <tbody>
+            {editions.map(([decision, community, enterprise]) => (
+              <tr>
+                <th scope="row">{decision}</th>
+                <td>{community}</td>
+                <td>{enterprise}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="section-copy">
+        Review the{" "}
+        <a class="text-link" href="https://www.odoo.com/page/editions">
+          official edition comparison
+        </a>
+        ,
+        <a class="text-link" href="https://www.odoo.com/pricing">
+          Odoo subscription details
+        </a>{" "}
+        and
+        <a
+          class="text-link"
+          href="https://www.odoo.com/documentation/19.0/administration/install/online.html"
+        >
+          Odoo Online documentation
+        </a>
+        . For project planning, compare{" "}
+        <a class="text-link" href="/services/odoo-hosting-deployment/">
+          Odoo hosting and deployment options
+        </a>
+        .
+      </p>
+    </div>
+  </section>
+
+  <section class="section soft-section" id="implementation-cost">
+    <div class="container">
+      <div class="section-heading">
+        <h2>How long does Odoo implementation take, and what does it cost?</h2>
+        <p>
+          The timeline and budget depend on what must work at launch. A pilot
+          with one warehouse and clean data has a different scope from a
+          multi-company rollout with custom integrations and financial
+          reconciliation.
+        </p>
+      </div>
+      <div class="split-section estimate-grid">
+        <article class="feature-card">
+          <h3>Estimate the schedule from dependencies</h3>
+          <p>
+            Budget time for process decisions, data cleanup, integration testing
+            and user acceptance. Set a provisional launch window around business
+            availability and use a timed rehearsal to confirm it.
+          </p>
+        </article>
+        <article class="feature-card">
+          <h3>Separate project and ongoing costs</h3>
+          <p>
+            Request a breakdown of setup, migration, custom code, integrations,
+            training and cutover. Estimate subscription fees, hosting and
+            maintenance separately so you can compare total cost across options.
+          </p>
+        </article>
+      </div>
+      <div class="hero-actions">
+        <a class="button" href={contact} data-event="consultation_click">
+          Discuss your ERP requirements <Icon size={17} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="implementation-challenges">
+    <div class="container">
+      <div class="section-heading">
+        <h2>Common Odoo implementation challenges and how to handle them</h2>
+      </div>
+      <div class="card-grid">
+        {challenges.map(([title, action]) => (
+          <article class="feature-card">
+            <h3>{title}</h3>
+            <p>{action}</p>
+          </article>
+        ))}
+      </div>
+      <p class="section-copy">
+        For data mapping, see{" "}
+        <a
+          class="text-link"
+          href="https://www.odoo.com/documentation/19.0/applications/general/export_import_data.html"
+        >
+          Odoo’s import guide and External ID examples
+        </a>
+        .
+      </p>
+    </div>
+  </section>
+
+  <section class="section soft-section" id="why-hegrix">
+    <div class="container split-section">
+      <div>
+        <h2>Why choose Hegrix Technologies for Odoo implementation?</h2>
+        <p class="section-copy">
+          We start by demonstrating a workflow your team already runs. You can
+          use that demonstration, the fit-gap findings and the rollout plan to
+          decide what belongs in the first release.
+        </p>
+      </div>
+      <ul class="list-rows">
+        <li>
+          <Icon name="check" size={18} />
+          <span>
+            <strong>A scope you can review.</strong> See which requirements fit
+            standard Odoo, which need an extension and who must approve each
+            decision.
+          </span>
+        </li>
+        <li>
+          <Icon name="check" size={18} />
+          <span>
+            <strong>Tests owned by the business.</strong> Use your scenarios and
+            roles to approve the workflow, including how users handle
+            exceptions.
+          </span>
+        </li>
+        <li>
+          <Icon name="check" size={18} />
+          <span>
+            <strong>A handover your team can use.</strong> Agree on operating
+            guides, issue escalation and who maintains configuration and
+            integrations. Explore{" "}
+            <a
+              class="text-link"
+              href="/services/odoo-support-maintenance-services/"
+            >
+              Odoo support and maintenance
+            </a>
+            .
+          </span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <Faq
+    items={toTopics(detail.faq)}
+    title="Odoo implementation FAQs"
+    id="implementation-faq"
+  />
+
+  <section class="section final-cta">
+    <div class="container cta-inner">
+      <div>
+        <h2>Plan your first Odoo release</h2>
+        <p>
+          Bring a workflow, the systems it touches and your target launch
+          window. We’ll discuss which apps and decisions belong in the first
+          phase.
+        </p>
+      </div>
+      <a
+        class="button button-white"
+        href={contact}
+        data-event="consultation_click"
+      >
+        Talk to our Odoo team <Icon size={17} />
+      </a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .hero-description,
+  .section-copy {
+    margin-top: 1rem;
+  }
+
+  .section-copy .text-link,
+  .list-rows .text-link {
+    display: inline;
+    margin: 0;
+    font-size: inherit;
+    color: var(--brand-dark);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  .hero-image {
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    object-position: center 65%;
+    border-radius: var(--radius);
+    box-shadow: 0 18px 50px #081d3024;
+  }
+
+  .section-links {
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .section-links ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    list-style: none;
+    margin-block: 0;
+    padding-block: 0.75rem;
+    padding-inline: 0;
+  }
+
+  .section-links a {
+    display: inline-block;
+    color: var(--brand-dark);
+    font-weight: 650;
+    padding-block: 0.35rem;
+  }
+
+  .section-links a:hover,
+  .section-links a:focus-visible {
+    text-decoration: underline;
+  }
+
+  .process-layout {
+    align-items: start;
+  }
+
+  .pilot {
+    background: var(--soft);
+    margin-top: 1.5rem;
+  }
+
+  .timeline {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .timeline li {
+    display: grid;
+    grid-template-columns: 2.25rem 1fr;
+    gap: 1rem;
+    position: relative;
+    padding-bottom: 1.5rem;
+  }
+
+  .timeline li:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 1.1rem;
+    top: 2.25rem;
+    bottom: 0;
+    border-left: 2px solid var(--line);
+  }
+
+  .timeline .step {
+    display: grid;
+    place-items: center;
+    align-self: start;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--blue-100);
+    color: var(--brand-dark);
+    font-weight: 700;
+  }
+
+  .timeline p {
+    margin-top: 0.4rem;
+  }
+
+  .table-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  table {
+    width: 100%;
+    min-width: 580px;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  caption {
+    padding: 1rem;
+    text-align: left;
+    font-weight: 650;
+  }
+
+  th,
+  td {
+    padding: 0.9rem 1rem;
+    vertical-align: top;
+    border-top: 1px solid var(--line);
+  }
+
+  thead {
+    background: var(--soft);
+  }
+
+  .estimate-grid {
+    align-items: stretch;
+  }
+
+  .feature-card .text-link {
+    margin-top: 0.85rem;
+  }
+
+  @media (max-width: 640px) {
+    .hero-image {
+      max-height: 320px;
+    }
+
+    .section-links ul {
+      gap: 0.2rem 0.85rem;
+      font-size: 0.9rem;
+    }
+  }
+</style>

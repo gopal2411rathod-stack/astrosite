@@ -1,0 +1,59 @@
+---
+import Icon from "../Icon.astro";
+import { retailDemoHref } from "../../data/retail360";
+import { industries } from "../../data/retail360";
+---
+
+<section id="industries" class="r-section r-tinted">
+  <div class="r-wrap">
+    <div class="r-heading">
+      <p class="r-kicker">Industry solutions</p>
+      <h2>Built around how you sell.</h2>
+      <p>
+        Start with the workflows that matter for your products, locations and
+        customers.
+      </p>
+    </div>
+    <div class="r-industry-grid">
+      {industries.map(({ icon, name, description, href }) => (
+        <article class="r-card r-industry">
+          <span class="r-icon">
+            <Icon name={icon} size={22} />
+          </span>
+          <h3>{name}</h3>
+          <p>{description}</p>
+          {href && (
+            <a class="r-text-link" href={href}>
+              Explore {name.toLowerCase()} workflows <Icon size={15} />
+            </a>
+          )}
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section id="scenario" class="r-section r-wrap">
+  <article class="r-scenario">
+    <div>
+      <p class="r-kicker">Illustrative scenario</p>
+      <h2>When one store runs low on a bestseller.</h2>
+      <p>
+        A multi-store apparel retailer spots that its city center store is low
+        on a popular size. The manager checks nearby stock, requests a transfer
+        and gives the receiving team a record to check against on arrival.
+      </p>
+      <a class="r-text-link" href={retailDemoHref}>
+        Walk through your own scenario <Icon size={17} />
+      </a>
+    </div>
+    <img
+      src="/images/industries/retail.webp"
+      width="400"
+      height="540"
+      alt=""
+      loading="lazy"
+      decoding="async"
+    />
+  </article>
+</section>

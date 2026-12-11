@@ -1,0 +1,161 @@
+---
+import Layout from "../layouts/Layout.astro";
+import FinalCta from "./FinalCta.astro";
+import Faq from "./Faq.astro";
+import { solutionFeatures } from "../data/delivery";
+interface Props {
+  page: { slug: string; title: string; description: string };
+}
+const { page } = Astro.props;
+const retail = page.slug === "hegrix-retail360";
+const features = solutionFeatures[page.slug];
+const faq = [
+  {
+    title: "Is this an off-the-shelf product or a tailored implementation?",
+    text: "Start with a consultation to confirm available modules, configuration, licensing and custom development. The solution is scoped around your operations; the illustrative screens do not represent a live customer environment.",
+  },
+  {
+    title: "Can it connect to our existing business systems?",
+    text: "We assess your current ERP, CRM, website, accounting and payment APIs before confirming supported integrations and migration scope.",
+  },
+  {
+    title: "How do we request a walkthrough or estimate?",
+    text: "Send your goals, current systems and priority workflows through the consultation form. We can then agree on a relevant walkthrough and discovery scope.",
+  },
+];
+const schema = [
+  {
+    "@type": "Service",
+    name: page.title,
+    description: page.description,
+    url: "https://hegrix.com/" + page.slug + "/",
+    provider: { "@id": "https://hegrix.com/#organization" },
+  },
+  {
+    "@type": "FAQPage",
+    mainEntity: faq.map((f) => ({
+      "@type": "Question",
+      name: f.title,
+      acceptedAnswer: { "@type": "Answer", text: f.text },
+    })),
+  },
+];
+---
+
+<Layout
+  title={page.title + " | Hegrix"}
+  description={
+    retail
+      ? "Explore Hegrix Retail360: an Odoo-based approach to POS, inventory, eCommerce and retail operations. Discuss modules and implementation with Hegrix."
+      : "Real estate ERP and CRM solutions for property listings, leads, rentals, contracts and customer workflows. Plan a tailored implementation with Hegrix."
+  }
+  path={"/" + page.slug + "/"}
+  schema={schema}
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">
+        {retail
+          ? "Connected retail operations"
+          : "Connected property operations"}
+      </p>
+      <h1>
+        {retail
+          ? "Your entire retail operation. One connected view."
+          : "From first inquiry to lasting customer relationships."}
+      </h1>
+      <p class="lead">
+        {page.title} brings your key business workflows into focus. Plan the
+        right configuration, integrations and custom interfaces for your team.
+      </p>
+      <div class="hero-actions">
+        <a
+          class="button"
+          href={"/contact-us/?service=" + encodeURIComponent(page.title)}
+        >
+          Request a solution walkthrough ↗
+        </a>
+        <a class="button button-ghost" href="#capabilities">
+          Explore capabilities ↓
+        </a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <figure style="margin:0">
+        <img
+          src={
+            retail
+              ? "/images/odoo-erp-dashboard.webp"
+              : "/images/real-estate-saas-dashboard.webp"
+          }
+          width="1024"
+          srcset={
+            retail
+              ? "/images/odoo-erp-dashboard-640.webp 640w, /images/odoo-erp-dashboard.webp 1024w"
+              : "/images/real-estate-saas-dashboard-640.webp 640w, /images/real-estate-saas-dashboard.webp 1024w"
+          }
+          sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1264px) calc(100vw - 64px), 1200px"
+          decoding="async"
+          height="1024"
+          alt={
+            retail
+              ? "Illustrative retail dashboard showing stock and business reporting"
+              : "Illustrative property management interface showing listing and sales workflows"
+          }
+          style="width:100%;border-radius:12px;border:1px solid var(--line)"
+        />
+        <figcaption class="work-note">
+          Illustrative interface. Features, third-party integrations and
+          implementation scope are confirmed during discovery.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="section soft-section" id="capabilities">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">{page.title}</p>
+        <h2>
+          Give every team
+          <br />a shared operating picture.
+        </h2>
+        <p>{page.description}</p>
+      </div>
+      <div class="card-grid">
+        {features.map((f, i) => (
+          <article class="feature-card">
+            <span class="card-icon">0{i + 1} /</span>
+            <h3>{f.title}</h3>
+            <p>{f.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container split-section">
+      <div>
+        <p class="eyebrow">A practical rollout</p>
+        <h2>
+          Start with the essentials.
+          <br />
+          Connect the next layer.
+        </h2>
+        <p class="lead">
+          A phased implementation helps your team validate the workflow before
+          broadening the scope.
+        </p>
+      </div>
+      <ol class="list-rows">
+        <li>01 · Map current processes and agree on module fit.</li>
+        <li>02 · Configure permissions, data and integrations.</li>
+        <li>03 · Rehearse migration and validate user scenarios.</li>
+        <li>04 · Train your team, launch and agree on support.</li>
+      </ol>
+    </div>
+  </section>
+  <Faq items={faq} />
+  <FinalCta />
+</Layout>

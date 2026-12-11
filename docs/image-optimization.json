@@ -1,0 +1,37 @@
+[
+  {
+    "file": "odoo-development-hero.png",
+    "before": 821886,
+    "after": 131552,
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "file": "odoo-erp-dashboard.png",
+    "before": 661684,
+    "after": 82990,
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "file": "odoo-implementation-hero.png",
+    "before": 720313,
+    "after": 88524,
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "file": "real-estate-saas-dashboard.png",
+    "before": 676979,
+    "after": 102056,
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "file": "travel-hospitality-dashboard.png",
+    "before": 656530,
+    "after": 77690,
+    "width": 1024,
+    "height": 1024
+  }
+]

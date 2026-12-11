@@ -1,0 +1,121 @@
+---
+import Layout from "../layouts/Layout.astro";
+import FinalCta from "./FinalCta.astro";
+import { servicePages, solutionPages, industryPages } from "../data/catalog";
+import { serviceNavigation, serviceBySlug } from "../data/navigation";
+interface Props {
+  kind: "services" | "solutions" | "industries";
+}
+const { kind } = Astro.props;
+const source =
+  kind === "services"
+    ? servicePages
+    : kind === "solutions"
+      ? solutionPages
+      : industryPages;
+const titles = {
+  services: "The expertise to move your business forward.",
+  solutions: "Make your systems work as one.",
+  industries: "Your industry. Your workflows. Your solution.",
+};
+const descriptions = {
+  services:
+    "Explore Hegrix services in Odoo ERP, AI automation, custom software, eCommerce, cloud and digital growth. Find the expertise for your next project.",
+  solutions:
+    "Explore Hegrix business solutions for B2B commerce, inventory, ERP integration, customer portals, AI automation, retail and property operations.",
+  industries:
+    "Software solutions for manufacturing, retail, healthcare, logistics, real estate and more. Explore Hegrix capabilities for your industry.",
+};
+const groups =
+  kind === "services"
+    ? serviceNavigation.map((c) => ({
+        label: c.title,
+        id: c.id,
+        subgroups: c.groups.map((g) => ({
+          title: g.title,
+          pages: g.slugs.map(serviceBySlug),
+        })),
+      }))
+    : [
+        {
+          label:
+            kind === "solutions"
+              ? "Connected business solutions"
+              : "Explore your sector",
+          id: kind,
+          subgroups: [{ title: "", pages: source }],
+        },
+      ];
+const href = (slug: string) =>
+  kind === "solutions" &&
+  ["hegrix-retail360", "real-estate-software-solutions"].includes(slug)
+    ? "/" + slug + "/"
+    : "/" + kind + "/" + slug + "/";
+---
+
+<Layout
+  title={
+    (kind === "services"
+      ? "Software Development Services"
+      : kind === "solutions"
+        ? "Business Software Solutions"
+        : "Industry Software Solutions") + " | Hegrix"
+  }
+  description={descriptions[kind]}
+  path={"/" + kind + "/"}
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">{kind}</p>
+      <h1>{titles[kind]}</h1>
+      <p class="lead">{descriptions[kind]}</p>
+      {kind === "services" && (
+        <div class="service-jump-links" aria-label="Jump to service category">
+          {serviceNavigation.map((c) => (
+            <a href={"#" + c.id}>{c.title}</a>
+          ))}
+          <a href="/services/odoo/">Odoo services hub ↗</a>
+        </div>
+      )}
+      <div class="hero-actions">
+        <a class="button" href="/contact-us/">
+          Find the right starting point ↗
+        </a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      {groups.map((g) => (
+        <section class="catalog-group" id={g.id}>
+          <div class="service-directory-heading">
+            <h2>{g.label}</h2>
+            {g.id === "odoo" && (
+              <a class="text-link" href="/services/odoo/">
+                Explore the Odoo hub ↗
+              </a>
+            )}
+          </div>
+          {g.subgroups.map((sub) => (
+            <section class="catalog-subgroup">
+              {sub.title && <h3>{sub.title}</h3>}
+              <div class="card-grid">
+                {sub.pages.map((p) => (
+                  <a class="feature-card" href={href(p.slug)}>
+                    <h3>{p.title}</h3>
+                    <p>{p.description}</p>
+                    <span class="text-link">
+                      Explore{" "}
+                      {kind === "industries" ? "industry" : "capability"} ↗
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </section>
+          ))}
+        </section>
+      ))}
+    </div>
+  </section>
+  <FinalCta />
+</Layout>

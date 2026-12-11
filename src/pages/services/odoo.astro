@@ -1,0 +1,150 @@
+---
+export const prerender = true;
+import Layout from "../../layouts/Layout.astro";
+import Icon from "../../components/Icon.astro";
+import Faq from "../../components/Faq.astro";
+import FinalCta from "../../components/FinalCta.astro";
+import { serviceNavigation, serviceBySlug } from "../../data/navigation";
+const odoo = serviceNavigation.find((c) => c.id === "odoo")!;
+const slugs = odoo.groups.flatMap((group) => group.slugs);
+const anchor = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+const decisions = [
+  ["Choosing an ERP or deciding which apps to use", "Start with a fit-gap assessment and rollout roadmap when the scope, edition or hosting is still open.", "odoo-consulting-services"],
+  ["Rolling out Odoo for the first time", "Plan app configuration, data loading, user acceptance testing, training and go-live as parts of one release.", "odoo-implementation-services"],
+  ["Changing an existing workflow", "Review configuration and Studio first. Consider a custom addon for logic or interfaces that need to go beyond those options.", "odoo-customization-services"],
+  ["Keeping several platforms in sync", "Decide which system owns each record and how you will handle failed updates before connecting your ERP, storefront or CRM.", "odoo-multi-platform-integration"],
+  ["Moving an existing Odoo database to a newer release", "Review compatibility, test a copy of the upgraded database and rehearse the production cutover.", "odoo-version-upgrade"],
+  ["Getting help with a live Odoo system", "Agree on incident priorities, maintenance coverage, release responsibilities and escalation paths.", "odoo-support-maintenance-services"],
+];
+const faq = [
+  {
+    title: "Which Odoo service should we start with?",
+    text: "Start with consulting when scope or module fit is unclear. Choose implementation for a first rollout, customization or development for new workflows, and support or optimization for an existing environment. We can review your current systems before recommending a path.",
+  },
+  {
+    title: "Do we need custom development for every Odoo requirement?",
+    text: "Start with standard module configuration. Use Studio where it fits and is available. Consider a custom addon when a documented requirement needs business logic or an interface beyond those options.",
+  },
+  {
+    title: "Can these services be combined in one project?",
+    text: "Yes. A rollout can combine implementation, migration and training. Define the services around a shared acceptance milestone such as completing a pilot order from quotation to invoice.",
+  },
+  {
+    title: "What determines the cost and timeline of an Odoo project?",
+    text: "App count, data quality, integrations, custom code and testing requirements affect the project estimate. Review software and hosting fees alongside implementation, training and ongoing support.",
+  },
+  {
+    title: "How do we choose between Odoo Online, Odoo.sh and self-hosting?",
+    text: "Start with the apps and custom code you need. Odoo Online supports standard apps and configuration, Odoo.sh supports custom modules, and self-hosting gives you more infrastructure control and operating responsibility.",
+  },
+];
+const schema = {
+  "@type": "ItemList",
+  "@id": "https://hegrix.com/services/odoo/#service-directory",
+  name: "Odoo service directory",
+  mainEntityOfPage: { "@id": "https://hegrix.com/services/odoo/#webpage" },
+  numberOfItems: slugs.length,
+  itemListElement: slugs.map((slug, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: serviceBySlug(slug).title,
+    url: "https://hegrix.com/services/" + slug + "/",
+  })),
+};
+---
+
+<Layout
+  title="Odoo Services | Implementation, Development & Support | Hegrix"
+  description="Compare Hegrix Odoo services for ERP implementation, development, integration, migration, upgrades and support. Find the right service for your project."
+  breadcrumbLabel="Odoo Services"
+  path="/services/odoo/"
+  schema={schema}
+>
+  <section class="page-hero">
+    <div class="container detail-hero-grid">
+      <div>
+        <h1>Odoo ERP Services</h1>
+        <p class="lead">
+          Hegrix helps businesses plan, implement and extend Odoo ERP. Our
+          services cover first-time rollouts, custom modules, connected
+          storefronts, data migration, version upgrades and ongoing support.
+        </p>
+        <div class="hero-actions">
+          <a class="button" href="/contact-us/?service=Odoo%20%26%20ERP">
+            Plan your Odoo project <Icon size={17} />
+          </a>
+          <a class="button button-ghost" href="#odoo-services">
+            Explore all {slugs.length} services ↓
+          </a>
+        </div>
+      </div>
+      <nav class="detail-panel" aria-label="Odoo service categories">
+        <h2>Find an Odoo service</h2>
+        <a class="deliverable" href="#choose-an-odoo-service">
+          <Icon name="check" size={16} />
+          Which service do you need?
+        </a>
+        {odoo.groups.map((g) => (
+          <a class="deliverable" href={"#" + anchor(g.title)}>
+            <Icon name="check" size={16} />
+            {g.title} ↗
+          </a>
+        ))}
+      </nav>
+    </div>
+  </section>
+  <section class="section soft-section" id="choose-an-odoo-service">
+    <div class="container">
+      <div class="section-heading">
+        <h2>Which Odoo service do you need?</h2>
+        <p>
+          Start with the outcome your team needs. For a new ERP rollout, clarify
+          scope before configuring apps. For an existing deployment, identify the
+          workflow, integration or version change that needs attention first.
+        </p>
+      </div>
+      <div class="card-grid">
+        {decisions.map(([title, text, slug]) => (
+          <article class="feature-card">
+            <h3>{title}</h3>
+            <p>{text}</p>
+            <a class="text-link" href={`/services/${slug}/`}>
+              {serviceBySlug(slug).title} <Icon size={16} />
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section" id="odoo-services">
+    <div class="container">
+      <div class="section-heading">
+        <h2>Odoo service directory</h2>
+      </div>
+      {odoo.groups.map((g) => (
+        <section class="catalog-group" id={anchor(g.title)}>
+          <h2>{g.title}</h2>
+          <div class="card-grid">
+            {g.slugs.map((s) => {
+              const p = serviceBySlug(s);
+              return (
+                <a class="feature-card" href={"/services/" + s + "/"}>
+                  <span class="icon-box">
+                    <Icon name="erp" />
+                  </span>
+                  <h3>{p.title}</h3>
+                  <p>{p.description}</p>
+                  <span class="text-link">
+                    Explore service <Icon size={16} />
+                  </span>
+                </a>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+    </div>
+  </section>
+  <Faq items={faq} title="Odoo ERP service FAQs" />
+  <FinalCta />
+</Layout>

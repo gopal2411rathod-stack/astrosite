@@ -1,0 +1,137 @@
+---
+const config = {
+  ga: import.meta.env.PUBLIC_GA4_ID || "",
+  gtm: import.meta.env.PUBLIC_GTM_ID || "",
+  clarity: import.meta.env.PUBLIC_CLARITY_ID || "",
+};
+---
+
+<div id="analytics-config" data-config={JSON.stringify(config)} hidden></div>
+<div class="privacy-banner" id="privacy-banner" hidden>
+  <p>
+    Optional analytics help us understand how visitors use Hegrix. We load these
+    tools only with your consent. <a href="/privacy-policy/">Privacy policy</a>
+  </p>
+  <div class="privacy-actions">
+    <button class="button" type="button" data-consent="accepted">
+      Accept analytics
+    </button>
+    <button class="button button-ghost" type="button" data-consent="declined">
+      Essential only
+    </button>
+  </div>
+</div>
+<script>
+  const config = JSON.parse(
+    document.getElementById("analytics-config")?.dataset.config || "{}",
+  );
+  const banner = document.getElementById("privacy-banner");
+  const configured = Boolean(config.ga || config.gtm || config.clarity);
+  let loaded = false;
+  let choice = "";
+  try {
+    choice = localStorage.getItem("hegrix.analytics") || "";
+  } catch {}
+  const win = window as typeof window & {
+    dataLayer: Record<string, unknown>[];
+    gtag?: (...args: unknown[]) => void;
+    clarity?: any;
+  };
+  function addScript(src: string) {
+    const s = document.createElement("script");
+    s.src = src;
+    s.async = true;
+    document.head.append(s);
+  }
+  function loadAnalytics() {
+    if (loaded || !configured || choice !== "accepted") return;
+    loaded = true;
+    win.dataLayer = win.dataLayer || [];
+    if (/^GTM-[A-Z0-9]+$/.test(config.gtm)) {
+      win.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+      addScript(
+        "https://www.googletagmanager.com/gtm.js?id=" +
+          encodeURIComponent(config.gtm),
+      );
+    } else if (/^G-[A-Z0-9]+$/.test(config.ga)) {
+      win.gtag = function () {
+        win.dataLayer.push(arguments as any);
+      };
+      win.gtag("js", new Date());
+      win.gtag("config", config.ga);
+      addScript(
+        "https://www.googletagmanager.com/gtag/js?id=" +
+          encodeURIComponent(config.ga),
+      );
+    }
+    if (/^[a-z0-9]+$/i.test(config.clarity)) {
+      win.clarity =
+        win.clarity ||
+        function (...args: unknown[]) {
+          (win.clarity.q = win.clarity.q || []).push(args);
+        };
+      addScript(
+        "https://www.clarity.ms/tag/" + encodeURIComponent(config.clarity),
+      );
+    }
+  }
+  function track(event: string, extra: Record<string, string> = {}) {
+    if (choice !== "accepted") return;
+    win.dataLayer = win.dataLayer || [];
+    if (win.gtag)
+      win.gtag("event", event, { page_path: location.pathname, ...extra });
+    else win.dataLayer.push({ event, page_path: location.pathname, ...extra });
+  }
+  loadAnalytics();
+  if (configured && !choice) banner?.removeAttribute("hidden");
+  document.querySelectorAll<HTMLButtonElement>("[data-consent]").forEach((b) =>
+    b.addEventListener("click", () => {
+      const previous = choice;
+      choice = b.dataset.consent || "declined";
+      try {
+        localStorage.setItem("hegrix.analytics", choice);
+      } catch {}
+      banner?.setAttribute("hidden", "");
+      if (choice === "declined" && previous === "accepted") location.reload();
+      else loadAnalytics();
+    }),
+  );
+  document
+    .querySelector<HTMLButtonElement>("[data-privacy-settings]")
+    ?.addEventListener("click", () => {
+      if (configured) banner?.removeAttribute("hidden");
+      else alert("Optional analytics are not enabled on this website.");
+    });
+  document.addEventListener("click", (e) => {
+    const a =
+      e.target instanceof Element
+        ? e.target.closest<HTMLAnchorElement>("a")
+        : null;
+    if (!a) return;
+    const href = a.getAttribute("href") || "";
+    const event =
+      a.dataset.event ||
+      (href.startsWith("mailto:")
+        ? "email_click"
+        : href.startsWith("tel:")
+          ? "phone_click"
+          : href.includes("wa.me/")
+            ? "whatsapp_click"
+            : href.includes("calendly.com/")
+              ? "calendar_click"
+              : href.startsWith("/contact-us/")
+                ? "consultation_click"
+                : "");
+    if (event) track(event);
+  });
+  document.addEventListener("hegrix:lead-submitted", () =>
+    track("generate_lead", { method: "contact_form" }),
+  );
+  document
+    .querySelectorAll<HTMLDetailsElement>("#home-faq details")
+    .forEach((item) =>
+      item.addEventListener("toggle", () => {
+        if (item.open) track("faq_expand");
+      }),
+    );
+</script>

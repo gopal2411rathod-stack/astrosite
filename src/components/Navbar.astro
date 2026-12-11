@@ -1,589 +1,479 @@
 ---
-import { industryPages, servicePages, solutionPages } from "../data/catalog";
-
-const megaServiceCategories = [
-  {
-    label: "Odoo Services",
-    title: "Odoo Services",
-    groups: [
-      {
-        heading: "ERP Development",
-        services: ["Odoo Development", "Odoo Consulting Services", "Hire Odoo Developer", "Odoo Implementation Services", "Odoo Migration Services"],
-      },
-      {
-        heading: "Customization",
-        services: ["Odoo Customization Services", "Odoo Custom App Development", "Odoo Theme Development Services"],
-      },
-      {
-        heading: "Integrations",
-        services: ["Odoo Multi-Platform Integration", "Odoo Payment Method Development", "Odoo Shipping Method Development"],
-      },
-      {
-        heading: "Advanced Solutions",
-        services: ["Odoo SaaS Development", "Odoo Mobile App Development", "Odoo Support & Maintenance Services"],
-      },
-    ],
-  },
-  {
-    label: "AI & ML",
-    title: "AI & ML",
-    groups: [
-      {
-        heading: "Artificial Intelligence",
-        services: ["AI Chatbots", "Generative AI", "Machine Learning", "Computer Vision"],
-      },
-      {
-        heading: "Automation",
-        services: ["NLP Solutions", "AI & Automation", "Workflow Automation"],
-      },
-    ],
-  },
-  {
-    label: "Cloud Services",
-    title: "Cloud Services",
-    groups: [
-      {
-        heading: "Cloud Platforms",
-        services: ["AWS", "Microsoft Azure", "Google Cloud"],
-      },
-      {
-        heading: "DevOps",
-        services: ["DevOps", "Kubernetes", "Docker"],
-      },
-    ],
-  },
-  {
-    label: "Digital Marketing",
-    title: "Digital Marketing",
-    groups: [
-      {
-        heading: "Search & Commerce",
-        services: ["Digital Marketing Services", "Search Engine Optimization", "Specialized eCommerce SEO", "Content Marketing"],
-      },
-      {
-        heading: "Paid & Conversion",
-        services: ["Paid Advertising", "Google Ads", "Conversion Rate Optimization", "Analytics"],
-      },
-      {
-        heading: "Brand & Influencers",
-        services: ["Social Media Marketing", "Brand Management", "Influencer Marketing", "Email Marketing"],
-      },
-    ],
-  },
-  {
-    label: "Web Development",
-    title: "Web Development",
-    groups: [
-      {
-        heading: "Frontend",
-        services: ["React Development", "Next.js Development"],
-      },
-      {
-        heading: "Backend",
-        services: ["Laravel Development", "PHP Development", "Node.js Development"],
-      },
-      {
-        heading: "Web Solutions",
-        services: ["Custom Website Development", "CMS Development", "API Development"],
-      },
-      {
-        heading: "Software & eCommerce",
-        services: ["Custom Software Development", "eCommerce Development", "Marketplace Development", "ERP & CRM Development"],
-      },
-    ],
-  },
-];
-
-const megaSolutionCategories = [
-  {
-    label: "Commerce",
-    title: "Commerce Solutions",
-    groups: [
-      {
-        heading: "B2B Commerce",
-        services: ["B2B Commerce Platform", "Quote & Approval Workflows", "Bulk Ordering Portals", "Account-Based Pricing"],
-      },
-      {
-        heading: "eCommerce",
-        services: ["Headless Commerce", "Custom Storefronts", "Checkout Optimization", "Product Catalog Systems"],
-      },
-      {
-        heading: "Related Solutions",
-        services: ["ERP Integration", "Customer Portal", "Inventory & POS System"],
-      },
-    ],
-  },
-  {
-    label: "Marketplaces",
-    title: "Marketplace Solutions",
-    groups: [
-      {
-        heading: "Multi-Vendor Platforms",
-        services: ["Multi-Vendor Marketplace", "Vendor Onboarding", "Commission Management", "Marketplace Dashboards"],
-      },
-      {
-        heading: "Operations",
-        services: ["Catalog Moderation", "Order Routing", "Seller Payouts", "Fulfillment Workflows"],
-      },
-      {
-        heading: "Related Solutions",
-        services: ["B2B Commerce Platform", "Customer Portal", "AI Business Automation"],
-      },
-    ],
-  },
-  {
-    label: "Operations",
-    title: "Operations Solutions",
-    groups: [
-      {
-        heading: "Inventory & POS",
-        services: ["Inventory & POS System", "Barcode Workflows", "Multi-Location Stock", "Purchasing Automation"],
-      },
-      {
-        heading: "Manufacturing & Logistics",
-        services: ["Production Dashboards", "Supplier Workflows", "Shipment Visibility", "Route Tracking"],
-      },
-      {
-        heading: "Related Solutions",
-        services: ["ERP Integration", "AI Business Automation", "Customer Portal"],
-      },
-    ],
-  },
-  {
-    label: "Portals",
-    title: "Portal Solutions",
-    groups: [
-      {
-        heading: "Customer Portals",
-        services: ["Customer Portal", "Order Tracking Portals", "Invoice & Document Portals", "Support Ticket Portals"],
-      },
-      {
-        heading: "Business Portals",
-        services: ["Partner Portals", "Dealer Portals", "Vendor Portals", "Employee Self-Service Portals"],
-      },
-      {
-        heading: "Related Solutions",
-        services: ["B2B Commerce Platform", "ERP Integration", "AI Business Automation"],
-      },
-    ],
-  },
-  {
-    label: "ERP & Integration",
-    title: "ERP & Integration Solutions",
-    groups: [
-      {
-        heading: "ERP Integration",
-        services: ["ERP Integration", "CRM Integration", "Accounting Integration", "Inventory Integration"],
-      },
-      {
-        heading: "Data & Automation",
-        services: ["API Integration", "Workflow Synchronization", "Reporting Pipelines", "Legacy System Modernization"],
-      },
-      {
-        heading: "Related Solutions",
-        services: ["Inventory & POS System", "Customer Portal", "B2B Commerce Platform"],
-      },
-    ],
-  },
-  {
-    label: "AI Automation",
-    title: "AI Business Automation",
-    groups: [
-      {
-        heading: "AI Workflows",
-        services: ["AI Business Automation", "Document Processing", "Knowledge Search", "AI Assistants"],
-      },
-      {
-        heading: "Process Automation",
-        services: ["Approval Routing", "OCR Extraction", "Task Automation", "Decision Support"],
-      },
-      {
-        heading: "Related Solutions",
-        services: ["ERP Integration", "Customer Portal", "Inventory & POS System"],
-      },
-    ],
-  },
-  {
-    label: "Products",
-    title: "Hegrix Products",
-    groups: [
-      {
-        heading: "Platform Products",
-        services: ["Hegrix Retail360"],
-      },
-      {
-        heading: "Related Solutions",
-        services: ["Inventory & POS System", "B2B Commerce Platform", "ERP Integration"],
-      },
-    ],
-  },
-];
-
-const industryMegaGroups = [
-  {
-    heading: "Commerce & Retail",
-    items: [
-      { title: "Retail", desc: "POS, inventory, loyalty & ecommerce", href: "/industries/retail/" },
-      { title: "Real Estate", desc: "Property portals, CRM & lead tools", href: "/industries/real-estate/" },
-      { title: "Diamond & Jewelry", desc: "Certification, inventory & luxury retail", href: "/industries/diamond-jewelry/" },
-      { title: "Travel & Hospitality", desc: "Booking portals, guest apps & PMS", href: "/industries/travel-hospitality/" },
-    ],
-  },
-  {
-    heading: "Automobile & Operations",
-    items: [
-      { title: "Automobile", desc: "Dealer portals, service booking & CRM", href: "/industries/automobile/" },
-      { title: "Automotive", desc: "ERP for manufacturing & spare parts", href: "/industries/automotive/" },
-      { title: "Manufacturing", desc: "BOM, MRP, shop floor & quality control", href: "/industries/manufacturing/" },
-      { title: "Logistics", desc: "Route tracking, fleet & partner portals", href: "/industries/logistics/" },
-    ],
-  },
-  {
-    heading: "Healthcare & Services",
-    items: [
-      { title: "Healthcare", desc: "Secure portals, EHR & clinical workflows", href: "/industries/healthcare/" },
-      { title: "Finance", desc: "Client portals, approval workflows & fintech", href: "/industries/finance/" },
-      { title: "Education", desc: "LMS portals, admissions & student ERP", href: "/industries/education/" },
-    ],
-  },
-  {
-    heading: "Media & Creative",
-    items: [
-      { title: "Media & Entertainment", desc: "Streaming platforms, CMS & booking", href: "/industries/media-entertainment/" },
-      { title: "Advertising", desc: "Campaign tools, client portals & analytics", href: "/industries/advertising/" },
-    ],
-  },
-];
-
-
-
-const serviceHref = (service: string) => {
-  const match = servicePages.find((page) => page.title.toLowerCase() === service.toLowerCase());
-  return match ? `/services/${match.slug}/` : `/contact-us/?service=${encodeURIComponent(service)}`;
-};
-const solutionHref = (service: string) => {
-  const match = solutionPages.find((solution) => solution.title.toLowerCase() === service.toLowerCase());
-  return match ? `/solutions/${match.slug}/` : `/contact-us/?solution=${encodeURIComponent(service)}`;
-};
-const industryHref = (service: string) => {
-  const serviceMatch = servicePages.find((page) => page.title.toLowerCase() === service.toLowerCase());
-  if (serviceMatch) {
-    return `/services/${serviceMatch.slug}/`;
-  }
-  const solutionMatch = solutionPages.find((solution) => solution.title.toLowerCase() === service.toLowerCase());
-  if (solutionMatch) {
-    return `/solutions/${solutionMatch.slug}/`;
-  }
-  const industrySlugMap: Record<string, string> = {
-    automobile: "automobile",
-    automotive: "automotive",
-    manufacturing: "manufacturing",
-    logistics: "logistics",
-    "real estate": "real-estate",
-    retail: "retail",
-    healthcare: "healthcare",
-    finance: "finance",
-    education: "education",
-    "travel & hospitality": "travel-hospitality",
-    "diamond & jewelry": "diamond-jewelry",
-    "media & entertainment": "media-entertainment",
-    advertising: "advertising",
-  };
-  const normalized = service.toLowerCase().replace(/\s+software solutions$/, "");
-  const directSlug = industrySlugMap[normalized];
-  if (directSlug) {
-    return `/industries/${directSlug}/`;
-  }
-  const match = industryPages.find((industry) => industry.title.toLowerCase() === service.toLowerCase());
-  return match ? `/industries/${match.slug}/` : `/contact-us/?industry=${encodeURIComponent(service)}`;
-};
+import Icon from "./Icon.astro";
+import "../styles/navigation.css";
+import {
+  serviceNavigation,
+  serviceBySlug,
+  solutionNavigation,
+  solutionBySlug,
+  solutionHref,
+  industryNavigation,
+  industryBySlug,
+} from "../data/navigation";
+import { servicePages } from "../data/catalog";
+const current = Astro.url.pathname;
+const selected =
+  serviceNavigation.find((c) =>
+    c.groups.some((g) =>
+      g.slugs.some((s) => current === "/services/" + s + "/"),
+    ),
+  )?.id || "odoo";
 ---
 
 <header class="site-header">
-  <div class="nav-shell container">
-    <a class="brand" href="/" aria-label="Hegrix home">
-      <img src="/images/logo.svg" alt="HEGRIX" class="brand-logo-img" height="34" />
+  <div class="container nav-shell">
+    <a href="/" class="brand" aria-label="Hegrix home">
+      <img src="/images/logo.svg" width="160" height="32" alt="Hegrix" />
     </a>
-
-    <nav class="desktop-nav" aria-label="Primary navigation">
-      <a href="/">Home</a>
-      <div class="nav-group service-mega-group">
-        <a href="/services/" aria-haspopup="true" aria-expanded="false">Services</a>
-        <div class="enterprise-mega" aria-label="Services mega menu">
-          <div class="enterprise-mega__sidebar" role="tablist" aria-label="Service categories">
-            {megaServiceCategories.map((category, index) => (
-              <button
-                type="button"
-                class:list={["enterprise-mega__category", index === 0 && "is-active"]}
-                data-mega-category={String(index)}
-                role="tab"
-                aria-selected={index === 0 ? "true" : "false"}
-                aria-controls={`mega-service-panel-${index}`}
-              >
-                {category.label}
-              </button>
-            ))}
-          </div>
-
-          <div class="enterprise-mega__content">
-            {megaServiceCategories.map((category, index) => (
-              <div
-                class:list={["enterprise-mega__panel", index === 0 && "is-active"]}
-                id={`mega-service-panel-${index}`}
-                data-mega-panel={String(index)}
-                role="tabpanel"
-                aria-hidden={index === 0 ? "false" : "true"}
-              >
-                <h2>{category.title}</h2>
-                <div class="enterprise-mega__divider"></div>
-                <div class="enterprise-mega__grid">
-                  {category.groups.map((group) => (
-                    <section class="enterprise-mega__section">
-                      <h3>{group.heading}</h3>
-                      <div class="enterprise-mega__links">
-                        {group.services.map((service) => (
-                          <a href={serviceHref(service)}>
-                            <span>{service}</span>
-                            <span aria-hidden="true">-&gt;</span>
-                          </a>
-                        ))}
-                      </div>
-                    </section>
-                  ))}
-                </div>
+    <button
+      class="nav-toggle"
+      aria-expanded="false"
+      aria-controls="primary-nav"
+    >
+      <Icon name="menu" />
+      <span>Menu</span>
+    </button>
+    <nav id="primary-nav" aria-label="Main navigation">
+      <a href="/" aria-current={current === "/" ? "page" : undefined}>Home</a>
+      <details class="nav-group mega-services">
+        <summary
+          class:list={[current.startsWith("/services/") && "active"]}
+          aria-controls="services-menu"
+        >
+          Services <Icon name="chevron" size={13} />
+        </summary>
+        <div class="mega-panel" id="services-menu">
+          <div class="mega-layout">
+            <div class="mega-sidebar">
+              <p class="mega-overline">Service categories</p>
+              <div class="mega-categories" aria-label="Service categories">
+                {serviceNavigation.map((c) => (
+                  <button
+                    class="mega-category"
+                    type="button"
+                    id={"category-" + c.id}
+                    data-category={c.id}
+                    aria-controls={"services-" + c.id}
+                  >
+                    <span class="mega-category-icon">
+                      <Icon name={c.icon} size={21} />
+                    </span>
+                    <span>
+                      <strong>{c.title}</strong>
+                      <small>{c.description}</small>
+                    </span>
+                    <Icon name="chevron" size={12} />
+                  </button>
+                ))}
               </div>
-            ))}
-
-            <form class="enterprise-mega__search" action="/contact-us/" method="get" role="search">
-              <input type="search" name="service" placeholder="Search services..." aria-label="Search services" />
-              <button type="submit" aria-label="Search services">Go</button>
-            </form>
-          </div>
-        </div>
-      </div>
-      <div class="nav-group service-mega-group">
-        <a href="/solutions/" aria-haspopup="true" aria-expanded="false">Solutions</a>
-        <div class="enterprise-mega solution-mega" aria-label="Solutions mega menu">
-          <div class="enterprise-mega__sidebar" role="tablist" aria-label="Solution categories">
-            {megaSolutionCategories.map((category, index) => (
-              <button
-                type="button"
-                class:list={["enterprise-mega__category", index === 0 && "is-active"]}
-                data-mega-category={String(index)}
-                role="tab"
-                aria-selected={index === 0 ? "true" : "false"}
-                aria-controls={`mega-solution-panel-${index}`}
-              >
-                {category.label}
-              </button>
-            ))}
-          </div>
-
-          <div class="enterprise-mega__content">
-            {megaSolutionCategories.map((category, index) => (
-              <div
-                class:list={["enterprise-mega__panel", index === 0 && "is-active"]}
-                id={`mega-solution-panel-${index}`}
-                data-mega-panel={String(index)}
-                role="tabpanel"
-                aria-hidden={index === 0 ? "false" : "true"}
-              >
-                <h2>{category.title}</h2>
-                <div class="enterprise-mega__divider"></div>
-                <div class="enterprise-mega__grid">
-                  {category.groups.map((group) => (
-                    <section class="enterprise-mega__section">
-                      <h3>{group.heading}</h3>
-                      <div class="enterprise-mega__links">
-                        {group.services.map((service) => (
-                          <a href={solutionHref(service)}>
-                            <span>{service}</span>
-                            <span aria-hidden="true">-&gt;</span>
-                          </a>
-                        ))}
-                      </div>
-                    </section>
-                  ))}
-                </div>
-              </div>
-            ))}
-
-            <form class="enterprise-mega__search" action="/contact-us/" method="get" role="search">
-              <input type="search" name="solution" placeholder="Search solutions..." aria-label="Search solutions" />
-              <button type="submit" aria-label="Search solutions">Go</button>
-            </form>
-          </div>
-        </div>
-      </div>
-      <div class="nav-group service-mega-group">
-        <a href="/industries/" aria-haspopup="true" aria-expanded="false">Industries</a>
-        <div class="enterprise-mega industry-mega" aria-label="Industries mega menu">
-          <div class="industry-mega__container">
-            <div class="industry-mega__topbar">
-              <div class="industry-mega__intro">
-                <span class="industry-mega__badge">Industry Solutions</span>
-                <h2>Industry-Specific Software Solutions</h2>
-                <p>Tailored enterprise software, Odoo ERP, and AI platforms for 13 core industries.</p>
-              </div>
-              <a href="/industries/" class="industry-mega__all-btn">
-                <span>View All 13 Industries</span>
-                <span aria-hidden="true">&rarr;</span>
+              <a class="mega-sidebar-link" href="/services/">
+                All {servicePages.length} services <Icon size={15} />
               </a>
             </div>
-
-            <div class="industry-mega__grid">
-              {industryMegaGroups.map((group) => (
-                <div class="industry-mega__col">
-                  <h3 class="industry-mega__col-title">{group.heading}</h3>
-                  <div class="industry-mega__col-links">
-                    {group.items.map((item) => (
-                      <a href={item.href} class="industry-mega__item">
-                        <div class="industry-mega__item-content">
-                          <span class="industry-mega__item-title">{item.title}</span>
-                          <span class="industry-mega__item-desc">{item.desc}</span>
-                        </div>
-                        <span class="industry-mega__item-arrow" aria-hidden="true">&rarr;</span>
-                      </a>
-                    ))}
-                  </div>
+            <div class="mega-main" data-initial-category={selected}>
+              <div class="mega-toolbar">
+                <label class="mega-search">
+                  <Icon name="search" size={17} />
+                  <span class="sr-only">Find a service</span>
+                  <input
+                    type="search"
+                    placeholder="Search services"
+                    autocomplete="off"
+                  />
+                </label>
+                <span
+                  class="mega-result-count"
+                  role="status"
+                  aria-live="polite"
+                ></span>
+              </div>
+              <div class="mega-scroll">
+                {serviceNavigation.map((c) => (
+                  <section
+                    class="mega-service-pane"
+                    id={"services-" + c.id}
+                    aria-labelledby={"category-" + c.id}
+                    data-pane={c.id}
+                  >
+                    <div class="mega-intro">
+                      <div>
+                        <h2>{c.title}</h2>
+                        <p>{c.intro}</p>
+                      </div>
+                      {c.id === "odoo" && (
+                        <a class="mega-hub-link" href="/services/odoo/">
+                          Odoo services hub <Icon size={15} />
+                        </a>
+                      )}
+                    </div>
+                    <div class="mega-columns">
+                      {c.groups.map((g) => (
+                        <section class="mega-subcategory">
+                          <h3>{g.title}</h3>
+                          <div>
+                            {g.slugs.map((slug) => {
+                              const p = serviceBySlug(slug);
+                              return (
+                                <a
+                                  class="mega-service-link"
+                                  href={"/services/" + slug + "/"}
+                                  aria-current={
+                                    current === "/services/" + slug + "/"
+                                      ? "page"
+                                      : undefined
+                                  }
+                                  data-service-search={(
+                                    p.title +
+                                    " " +
+                                    p.description +
+                                    " " +
+                                    c.title +
+                                    " " +
+                                    g.title
+                                  ).toLowerCase()}
+                                >
+                                  <span>
+                                    <strong>{p.title}</strong>
+                                    <small>{p.description}</small>
+                                  </span>
+                                  <span
+                                    class="mega-link-arrow"
+                                    aria-hidden="true"
+                                  >
+                                    <Icon size={14} />
+                                  </span>
+                                </a>
+                              );
+                            })}
+                          </div>
+                        </section>
+                      ))}
+                    </div>
+                  </section>
+                ))}
+                <div class="mega-empty" hidden>
+                  <Icon name="search" size={28} />
+                  <h2>No matching services</h2>
+                  <p>Try “Odoo”, “ERP”, “cloud” or “marketing”.</p>
+                  <a href="/contact-us/">Tell us what you need ↗</a>
                 </div>
-              ))}
+              </div>
             </div>
           </div>
+          <div class="mega-bottom">
+            <span>Need help choosing a service?</span>
+            <a href="/contact-us/" data-event="consultation_click">
+              Talk to our team <Icon size={15} />
+            </a>
+          </div>
         </div>
+      </details>
+      {[
+        {
+          name: "Industries",
+          id: "industries",
+          href: "/industries/",
+          intro: "Find solutions for your industry",
+          groups: industryNavigation,
+        },
+        {
+          name: "Solutions",
+          id: "solutions",
+          href: "/solutions/",
+          intro: "Software for business operations",
+          groups: solutionNavigation,
+        },
+      ].map((menu) => (
+        <details class="nav-group">
+          <summary
+            class:list={[current.startsWith(menu.href) && "active"]}
+            aria-controls={menu.id + "-menu"}
+          >
+            {menu.name}
+            <Icon name="chevron" size={13} />
+          </summary>
+          <div class="mega-panel mega-directory" id={menu.id + "-menu"}>
+            <div class="mega-directory-heading">
+              <div>
+                <p class="mega-overline">Explore {menu.name.toLowerCase()}</p>
+                <h2>{menu.intro}</h2>
+              </div>
+              <a href={menu.href}>
+                View all {menu.name.toLowerCase()} <Icon size={16} />
+              </a>
+            </div>
+            <div
+              class:list={[
+                "mega-directory-grid",
+                menu.id === "industries" && "mega-directory-grid--four",
+              ]}
+            >
+              {menu.groups.map((g) => (
+                <section
+                  class:list={[
+                    "mega-subcategory",
+                    g.title === "Hegrix solutions" && "mega-featured",
+                  ]}
+                >
+                  <h3>
+                    <Icon name={g.icon} size={20} />
+                    {g.title}
+                  </h3>
+                  {g.slugs.map((slug) => {
+                    const p =
+                      menu.id === "solutions"
+                        ? solutionBySlug(slug)
+                        : industryBySlug(slug);
+                    const href =
+                      menu.id === "solutions"
+                        ? solutionHref(slug)
+                        : "/industries/" + slug + "/";
+                    return (
+                      <a
+                        class="mega-service-link"
+                        href={href}
+                        aria-current={current === href ? "page" : undefined}
+                      >
+                        <span>
+                          <strong>{p.title}</strong>
+                          <small>{p.description}</small>
+                        </span>
+                        <span class="mega-link-arrow" aria-hidden="true">
+                          <Icon size={14} />
+                        </span>
+                      </a>
+                    );
+                  })}
+                </section>
+              ))}
+            </div>
+            <div class="mega-bottom">
+              <span>Have a specific workflow in mind?</span>
+              <a href="/contact-us/">
+                Discuss your project <Icon size={15} />
+              </a>
+            </div>
+          </div>
+        </details>
+      ))}
+      <a
+        href="/portfolio/"
+        aria-current={current === "/portfolio/" ? "page" : undefined}
+      >
+        Portfolio
+      </a>
+      <a
+        href="/about-us/"
+        aria-current={current === "/about-us/" ? "page" : undefined}
+      >
+        About Us
+      </a>
+      <a
+        href="/blog/"
+        aria-current={current.startsWith("/blog/") ? "page" : undefined}
+      >
+        Insights
+      </a>
+      <div class="nav-actions">
+        <a
+          class="button button-ghost nav-contact"
+          href="/contact-us/"
+          aria-current={current === "/contact-us/" ? "page" : undefined}
+        >
+          Contact Us
+        </a>
+        <a
+          class="button nav-cta"
+          href="/contact-us/#project-inquiry"
+          data-event="consultation_click"
+        >
+          Get a Free Consultation <Icon size={16} />
+        </a>
       </div>
-      <a href="/case-studies/">Case Studies</a>
-      <a href="/about-us/">About Us</a>
-      <a href="/contact-us/">Contact</a>
     </nav>
-
-    <a class="quote-button" href="/contact-us/">Book a Consultation</a>
-
-    <button class="menu-button" id="menu-button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
   </div>
-
-  <nav class="mobile-nav" id="mobile-menu" aria-label="Mobile navigation">
-    <a href="/">Home</a>
-    <details class="mobile-service-accordion">
-      <summary>Services</summary>
-      <div class="mobile-service-list">
-        {megaServiceCategories.map((category) => (
-          <details>
-            <summary>{category.label}</summary>
-            <div>
-              {category.groups.map((group) => (
-                <section>
-                  <h3>{group.heading}</h3>
-                  {group.services.map((service) => <a href={serviceHref(service)}>{service}</a>)}
-                </section>
-              ))}
-            </div>
-          </details>
-        ))}
-      </div>
-    </details>
-    <details class="mobile-service-accordion">
-      <summary>Solutions</summary>
-      <div class="mobile-service-list">
-        {megaSolutionCategories.map((category) => (
-          <details>
-            <summary>{category.label}</summary>
-            <div>
-              {category.groups.map((group) => (
-                <section>
-                  <h3>{group.heading}</h3>
-                  {group.services.map((service) => <a href={solutionHref(service)}>{service}</a>)}
-                </section>
-              ))}
-            </div>
-          </details>
-        ))}
-      </div>
-    </details>
-    <details class="mobile-service-accordion">
-      <summary>Industries</summary>
-      <div class="mobile-service-list">
-        {industryMegaGroups.map((group) => (
-          <details open>
-            <summary>{group.heading}</summary>
-            <div>
-              <section>
-                {group.items.map((item) => <a href={item.href}>{item.title}</a>)}
-              </section>
-            </div>
-          </details>
-        ))}
-        <a href="/industries/" class="mobile-all-industries-link">View All 13 Industries &rarr;</a>
-      </div>
-    </details>
-    <a href="/case-studies/">Case Studies</a>
-    <a href="/about-us/">About Us</a>
-    <a href="/blog/">Blog</a>
-    <a href="/contact-us/" class="mobile-cta">Book a Consultation</a>
-  </nav>
 </header>
-
-<script>
-  const button = document.getElementById("menu-button");
-  const menu = document.getElementById("mobile-menu");
-  const megaGroups = document.querySelectorAll(".service-mega-group");
-
-  button?.addEventListener("click", () => {
-    const isOpen = button.getAttribute("aria-expanded") === "true";
-    button.setAttribute("aria-expanded", String(!isOpen));
-    menu?.classList.toggle("is-open", !isOpen);
-  });
-
-  megaGroups.forEach((group) => {
-    const trigger = group.querySelector(":scope > a");
-    const categories = group.querySelectorAll("[data-mega-category]");
-    const panels = group.querySelectorAll("[data-mega-panel]");
-
-    const activateCategory = (index) => {
-      categories.forEach((category) => {
-        const isActive = category.getAttribute("data-mega-category") === index;
-        category.classList.toggle("is-active", isActive);
-        category.setAttribute("aria-selected", String(isActive));
-      });
-
-      panels.forEach((panel) => {
-        const isActive = panel.getAttribute("data-mega-panel") === index;
-        panel.classList.toggle("is-active", isActive);
-        panel.setAttribute("aria-hidden", String(!isActive));
-      });
-    };
-
-    categories.forEach((category) => {
-      const index = category.getAttribute("data-mega-category");
-      category.addEventListener("mouseenter", () => activateCategory(index));
-      category.addEventListener("focus", () => activateCategory(index));
-      category.addEventListener("click", () => activateCategory(index));
-      category.addEventListener("keydown", (event) => {
-        if (event.key !== "ArrowDown" && event.key !== "ArrowUp") {
-          return;
-        }
-
-        event.preventDefault();
-        const current = Array.from(categories).indexOf(category);
-        const next =
-          event.key === "ArrowDown"
-            ? (current + 1) % categories.length
-            : (current - 1 + categories.length) % categories.length;
-        categories[next]?.focus();
-      });
-    });
-
-    group.addEventListener("mouseenter", () => trigger?.setAttribute("aria-expanded", "true"));
-    group.addEventListener("mouseleave", () => trigger?.setAttribute("aria-expanded", "false"));
-    group.addEventListener("focusin", () => trigger?.setAttribute("aria-expanded", "true"));
-    group.addEventListener("focusout", (event) => {
-      if (!group.contains(event.relatedTarget)) {
-        trigger?.setAttribute("aria-expanded", "false");
+<noscript>
+  <style is:inline>
+    @media (max-width: 950px) {
+      .nav-shell {
+        flex-wrap: wrap;
+        padding-block: 18px;
       }
+      .nav-toggle {
+        display: none;
+      }
+      .nav-shell nav {
+        display: flex;
+        position: static;
+        width: 100%;
+        max-height: none;
+        padding: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        border: 0;
+      }
+    }
+    .mega-sidebar,
+    .mega-toolbar {
+      display: none !important;
+    }
+    .mega-layout {
+      grid-template-columns: 1fr !important;
+    }
+    .mega-service-pane + .mega-service-pane {
+      margin-top: 35px;
+    }
+  </style>
+</noscript>
+<script>
+  const header = document.querySelector<HTMLElement>(".site-header")!;
+  const toggle = header.querySelector<HTMLButtonElement>(".nav-toggle")!;
+  const nav = header.querySelector<HTMLElement>("#primary-nav")!;
+  const details = Array.from(
+    header.querySelectorAll<HTMLDetailsElement>(".nav-group"),
+  );
+  function closeGroups(except?: HTMLDetailsElement) {
+    details.forEach((d) => {
+      if (d !== except) d.open = false;
+    });
+  }
+  function closeNavigation() {
+    closeGroups();
+    toggle.setAttribute("aria-expanded", "false");
+    nav.classList.remove("is-open");
+  }
+  toggle.addEventListener("click", () => {
+    const open = toggle.getAttribute("aria-expanded") !== "true";
+    toggle.setAttribute("aria-expanded", String(open));
+    nav.classList.toggle("is-open", open);
+    if (!open) closeGroups();
+  });
+  details.forEach((d) =>
+    d.addEventListener("toggle", () => {
+      if (d.open) closeGroups(d);
+    }),
+  );
+  document.addEventListener("click", (e) => {
+    if (e.target instanceof Element && !header.contains(e.target))
+      closeNavigation();
+  });
+  header.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      const open = details.find((d) => d.open);
+      if (open) {
+        open.open = false;
+        open.querySelector<HTMLElement>("summary")?.focus();
+      } else {
+        closeNavigation();
+        toggle.focus();
+      }
+      e.preventDefault();
+    }
+  });
+  header.addEventListener("focusout", (e) => {
+    if (e.relatedTarget instanceof Node && !header.contains(e.relatedTarget))
+      closeNavigation();
+  });
+  const root = header.querySelector<HTMLElement>(".mega-main")!;
+  const categories = Array.from(
+    header.querySelectorAll<HTMLButtonElement>("[data-category]"),
+  );
+  const panes = Array.from(root.querySelectorAll<HTMLElement>("[data-pane]"));
+  const links = Array.from(
+    root.querySelectorAll<HTMLAnchorElement>("[data-service-search]"),
+  );
+  const groups = Array.from(
+    root.querySelectorAll<HTMLElement>(".mega-subcategory"),
+  );
+  const search = root.querySelector<HTMLInputElement>("input[type=search]")!;
+  const status = root.querySelector<HTMLElement>(".mega-result-count")!;
+  const empty = root.querySelector<HTMLElement>(".mega-empty")!;
+  const scrollArea = root.querySelector<HTMLElement>(".mega-scroll")!;
+  let active = root.dataset.initialCategory || "odoo";
+  const categoryList = header.querySelector(".mega-categories");
+  categoryList?.setAttribute("role", "tablist");
+  const mobile = window.matchMedia("(max-width: 950px)");
+  function updateOrientation() {
+    categoryList?.setAttribute(
+      "aria-orientation",
+      mobile.matches ? "horizontal" : "vertical",
+    );
+  }
+  updateOrientation();
+  mobile.addEventListener("change", updateOrientation);
+  categories.forEach((b) => b.setAttribute("role", "tab"));
+  panes.forEach((p) => {
+    p.setAttribute("role", "tabpanel");
+    p.tabIndex = 0;
+  });
+  function display() {
+    const query = search.value.trim().toLowerCase();
+    let matches = 0;
+    links.forEach((a) => {
+      a.hidden = !!query && !a.dataset.serviceSearch?.includes(query);
+      if (!a.hidden) matches++;
+    });
+    groups.forEach(
+      (g) =>
+        (g.hidden = !Array.from(
+          g.querySelectorAll<HTMLAnchorElement>("[data-service-search]"),
+        ).some((a) => !a.hidden)),
+    );
+    panes.forEach(
+      (p) =>
+        (p.hidden = query
+          ? !Array.from(
+              p.querySelectorAll<HTMLElement>(".mega-subcategory"),
+            ).some((g) => !g.hidden)
+          : p.dataset.pane !== active),
+    );
+    categories.forEach((b) => {
+      const selected = !query && b.dataset.category === active;
+      b.setAttribute("aria-selected", String(selected));
+      b.tabIndex = b.dataset.category === active ? 0 : -1;
+    });
+    empty.hidden = !query || matches > 0;
+    status.textContent = query
+      ? matches + " " + (matches === 1 ? "service" : "services") + " found"
+      : "";
+    root.classList.toggle("is-searching", !!query);
+  }
+  categories.forEach((b, i) => {
+    b.addEventListener("click", () => {
+      active = b.dataset.category!;
+      search.value = "";
+      display();
+      scrollArea.scrollTop = 0;
+    });
+    b.addEventListener("keydown", (e) => {
+      const keys = [
+        "ArrowDown",
+        "ArrowRight",
+        "ArrowUp",
+        "ArrowLeft",
+        "Home",
+        "End",
+      ];
+      if (!keys.includes(e.key)) return;
+      e.preventDefault();
+      const next =
+        e.key === "Home"
+          ? 0
+          : e.key === "End"
+            ? categories.length - 1
+            : (i +
+                (e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : -1) +
+                categories.length) %
+              categories.length;
+      categories[next].focus();
+      categories[next].click();
     });
   });
+  search.addEventListener("input", () => {
+    display();
+    scrollArea.scrollTop = 0;
+  });
+  display();
 </script>

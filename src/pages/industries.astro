@@ -1,42 +1,6 @@
 ---
-import SeoPage from "../components/SeoPage.astro";
-
-const sections = [
-  {
-    eyebrow: "Industry expertise",
-    title: "Software for industries with real workflows and real pressure.",
-    text: "Hegrix adapts strategy, UX and architecture to each industry rather than forcing generic software patterns.",
-    cards: [
-      { id: "retail", title: "Retail", text: "Commerce, POS, inventory, loyalty, reporting and customer experience platforms." },
-      { id: "automobile", title: "Automobile", text: "Dealer portals, vehicle inventory, service booking, CRM and sales reporting systems." },
-      { id: "automotive", title: "Automotive", text: "ERP for manufacturing, spare parts, dealerships, procurement, service and real-time reporting." },
-      { id: "manufacturing", title: "Manufacturing", text: "ERP, production planning, inventory control, quality, suppliers and factory analytics." },
-      { id: "healthcare", title: "Healthcare", text: "Secure portals, appointment workflows, document management and operational reporting." },
-      { id: "logistics", title: "Logistics", text: "Shipment dashboards, route visibility, partner portals and automation workflows." },
-      { id: "real-estate", title: "Real Estate", text: "Lead management, property portals, booking tools and CRM-connected websites." },
-      { id: "diamond-jewelry", title: "Diamond & Jewelry", text: "Inventory, certification, ecommerce, CRM and reporting systems for jewelry businesses." },
-      { id: "media-entertainment", title: "Media & Entertainment", text: "Content platforms, booking workflows, campaign tools and audience engagement portals." },
-      { id: "advertising", title: "Advertising", text: "Campaign management, client portals, reporting dashboards and creative workflow systems." },
-      { id: "finance", title: "Finance", text: "Secure client portals, approval workflows, dashboards, reporting and automation." },
-      { id: "education", title: "Education", text: "Learning portals, admissions workflows, student dashboards and institution systems." },
-      { id: "travel-hospitality", title: "Travel & Hospitality", text: "Booking platforms, customer portals, operations dashboards and guest experience systems." },
-    ],
-  },
-  {
-    eyebrow: "Conversion path",
-    title: "Each industry page should guide visitors to relevant services.",
-    text: "Use internal links from industries to Services, Solutions and Case Studies so visitors quickly see the right proof and next step.",
-  },
-];
+export const prerender = true;
+import CatalogPage from "../components/CatalogPage.astro";
 ---
 
-<SeoPage
-  title="Industry-Specific Software Solutions | Hegrix"
-  description="Hegrix builds software solutions for automobile, real estate, diamond and jewelry, media and entertainment, logistics, advertising and other growing industries."
-  keywords="industry software solutions, automobile software, real estate software, diamond jewelry software, media entertainment software, logistics software, advertising software"
-  path="/industries/"
-  eyebrow="Industries"
-  h1="Software solutions for industries where reliability matters."
-  intro="From retail operations to healthcare portals, Hegrix builds digital systems that match your industry, users and growth model."
-  sections={sections}
-/>
+<CatalogPage kind="industries" />

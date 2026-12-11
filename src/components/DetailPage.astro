@@ -1,0 +1,332 @@
+---
+import { additionalOdooFaq } from "../data/odooServices";
+import { odooServiceDetails } from "../data/odooServiceDetails";
+import OdooServicePage from "./OdooServicePage.astro";
+import Layout from "../layouts/Layout.astro";
+import Faq from "./Faq.astro";
+import Icon from "./Icon.astro";
+import FinalCta from "./FinalCta.astro";
+import {
+  capabilities,
+  category,
+  categoryNames,
+  relatedServices,
+  solutionFeatures,
+  industryFeatures,
+} from "../data/delivery";
+import { serviceFocus } from "../data/serviceFocus";
+import { industryDetailPages } from "../data/industryDetails";
+interface Props {
+  page: { slug: string; title: string; description: string; keyword?: string };
+  kind: "services" | "solutions" | "industries";
+  path?: string;
+}
+const { page, kind, path = "/" + kind + "/" + page.slug + "/" } = Astro.props;
+const odoo = kind === "services" ? odooServiceDetails[page.slug] : undefined;
+const group = category(page.slug);
+const detail =
+  kind === "industries" ? industryDetailPages[page.slug] : undefined;
+const cards =
+  kind === "services"
+    ? capabilities[group]
+    : kind === "solutions"
+      ? solutionFeatures[page.slug]
+      : detail?.capabilities || industryFeatures[page.slug];
+const features = cards || [
+  { title: "Customer and partner workflows", text: page.description },
+  {
+    title: "Connected operations",
+    text: "Scope shared data, role-based permissions, reporting and approval workflows around your teams.",
+  },
+  {
+    title: "Integration and delivery",
+    text: "Assess existing systems, validate interfaces and agree on a phased implementation plan.",
+  },
+];
+const focused =
+  kind === "services"
+    ? (serviceFocus[page.slug] || []).map((s) => {
+        const [title, text] = s.split("|");
+        return { title, text };
+      })
+    : [];
+const deliverables =
+  kind === "services"
+    ? [
+        "Workflow & requirements map",
+        "Implementation & integration plan",
+        "Tested release & handover",
+      ]
+    : features.slice(0, 3).map((f) => f.title);
+const generalFaq = [
+  {
+    title: "What is " + page.title.toLowerCase() + "?",
+    text:
+      page.description +
+      " Hegrix scopes the workflows, interfaces and integrations around your business requirements.",
+  },
+  {
+    title: "What should we prepare before the first conversation?",
+    text: "Bring a short description of your current process, existing systems, main bottlenecks and priorities. Sample workflows help us identify integration and migration requirements.",
+  },
+  {
+    title: "Can you improve an existing system?",
+    text: "Yes. We can assess the existing configuration, code and data before recommending a targeted improvement, integration or phased replacement.",
+  },
+  {
+    title: "How are cost, timelines and support agreed?",
+    text: "We estimate after reviewing scope, dependencies, data and acceptance criteria. Deliverables, licensing, ownership, rollout and support responsibilities are documented in the project agreement.",
+  },
+];
+const faq = additionalOdooFaq[page.slug]?.length
+  ? [...additionalOdooFaq[page.slug], ...generalFaq.slice(1)]
+  : detail?.faq?.length
+    ? [...detail.faq, ...generalFaq.slice(-2)]
+    : generalFaq;
+const schema = [
+  {
+    "@type": "Service",
+    name: page.title,
+    description: page.description,
+    url: "https://hegrix.com" + path,
+    serviceType: page.title,
+    provider: { "@id": "https://hegrix.com/#organization" },
+  },
+  {
+    "@type": "FAQPage",
+    mainEntity: faq.map((f) => ({
+      "@type": "Question",
+      name: f.title,
+      acceptedAnswer: { "@type": "Answer", text: f.text },
+    })),
+  },
+];
+const title =
+  kind === "industries" && page.slug === "real-estate"
+    ? "Real Estate Industry Software & Portals"
+    : page.title;
+---
+
+{odoo ? <OdooServicePage page={page} detail={odoo} path={path} /> : (
+<Layout
+  title={title + " | Hegrix"}
+  description={
+    page.description.length > 165
+      ? page.description.slice(0, 157).trim() + "…"
+      : page.description
+  }
+  path={path}
+  schema={schema}
+>
+  <section class="page-hero">
+    <div class="container detail-hero-grid">
+      <div>
+        <p class="eyebrow">
+          {kind === "services"
+            ? categoryNames[group]
+            : kind === "industries"
+              ? "Industry expertise"
+              : "Connected business solutions"}
+        </p>
+        <h1>{page.title}</h1>
+        <p class="lead">{detail?.subtitle || page.description}</p>
+        {kind === "services" && page.slug.includes("odoo") && (
+          <a class="text-link" href="/services/odoo/">
+            ← All Odoo services
+          </a>
+        )}
+        <div class="hero-actions">
+          <a
+            class="button"
+            href={"/contact-us/?service=" + encodeURIComponent(page.title)}
+            data-event="consultation_click"
+          >
+            Discuss your {kind === "industries" ? "industry" : "project"}{" "}
+            <Icon size={17} />
+          </a>
+          <a class="button button-ghost" href={"/" + kind + "/"}>
+            Explore {kind}
+          </a>
+        </div>
+      </div>
+      <aside class="detail-panel">
+        <p class="eyebrow">Designed around your business</p>
+        <h2>
+          A clear scope.
+          <br />A practical next step.
+        </h2>
+        <p>
+          Start with your operations and agree on what the solution needs to do.
+        </p>
+        {deliverables.map((d) => (
+          <div class="deliverable">
+            <Icon name="check" size={16} />
+            {d}
+          </div>
+        ))}
+        <small>
+          Features, delivery and support are confirmed during discovery.
+        </small>
+      </aside>
+    </div>
+  </section>
+  {focused.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Your implementation in focus</p>
+          <h2>What matters for {page.title.toLowerCase()}.</h2>
+          <p>{page.description}</p>
+        </div>
+        <div class="card-grid">
+          {focused.map((f) => (
+            <article class="feature-card">
+              <h3>{f.title}</h3>
+              <p>{f.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">
+          {kind === "industries"
+            ? "Your operational priorities"
+            : "What we can help you build"}
+        </p>
+        <h2>
+          Connect the work.
+          <br />
+          Reduce the friction.
+        </h2>
+        <p>
+          {kind === "industries"
+            ? "Technology should fit how your industry operates. Define the workflows first, then choose the right level of customization."
+            : "A focused implementation starts with the workflows that matter most, clear responsibilities and an achievable first release."}
+        </p>
+      </div>
+      <div class="card-grid">
+        {features.map((f, i) => (
+          <article class="feature-card">
+            <span class="card-icon">0{i + 1} /</span>
+            <h3>{f.title}</h3>
+            <p>{f.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  {detail && (
+    <section class="section soft-section">
+      <div class="container split-section">
+        <div>
+          <p class="eyebrow">Industry challenges</p>
+          <h2>Start where your teams lose time.</h2>
+          <p class="lead">
+            Map the handoffs and information gaps that make work harder. Then
+            prioritize the improvements your users can validate.
+          </p>
+        </div>
+        <ul class="list-rows">
+          {detail.challenges.map((c) => (
+            <li>
+              <Icon name="check" size={17} />
+              {c}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+  <section class:list={["section", !detail && "soft-section"]}>
+    <div class="container split-section">
+      <div>
+        <p class="eyebrow">Implementation with context</p>
+        <h2>
+          Build on what works.
+          <br />
+          Plan what comes next.
+        </h2>
+        <p class="lead">
+          We assess your current systems, agree on ownership and integration
+          boundaries, then validate the proposed workflow with your team.
+        </p>
+      </div>
+      <div>
+        <ul class="list-rows">
+          {[
+            "Discovery: users, workflows, constraints and success criteria.",
+            "Design: data model, permissions, interfaces and integration contracts.",
+            "Delivery: working increments, business scenario testing and feedback.",
+            "Launch: migration checks, training, documentation and support planning.",
+          ].map((t) => (
+            <li>
+              <Icon name="check" size={17} />
+              {t}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+  {kind === "services" && (
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Connected capabilities</p>
+          <h2>Explore related expertise.</h2>
+        </div>
+        <div class="card-grid">
+          {relatedServices(page.slug).map((s) => (
+            <a class="feature-card" href={"/services/" + s.slug + "/"}>
+              <h3>{s.title}</h3>
+              <p>{s.description}</p>
+              <span class="text-link">Explore service ↗</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+  {kind !== "services" && (
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Supporting capabilities</p>
+          <h2>The expertise behind your solution.</h2>
+        </div>
+        <div class="card-grid">
+          {[
+            [
+              "Odoo & ERP",
+              "/services/odoo-development/",
+              "Connect core business processes and operational data.",
+            ],
+            [
+              "Custom software",
+              "/services/custom-software-development/",
+              "Create interfaces and workflows around your users.",
+            ],
+            [
+              "AI & automation",
+              "/services/ai-automation/",
+              "Reduce repetitive coordination with measured automation.",
+            ],
+          ].map(([t, h, p]) => (
+            <a class="feature-card" href={h}>
+              <h3>{t}</h3>
+              <p>{p}</p>
+              <span class="text-link">Explore capability ↗</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+  <Faq items={faq} />
+  <FinalCta />
+</Layout>
+)}

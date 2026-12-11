@@ -1,0 +1,50 @@
+---
+import Icon from "../Icon.astro";
+import { faq } from "../../data/retail360";
+const implementation = [
+  "Discovery and requirements",
+  "Retail process assessment",
+  "Solution design",
+  "Configuration and customization",
+  "Data migration",
+  "Integration and hardware testing",
+  "User acceptance testing",
+  "Staff training",
+  "Go-live",
+  "Hypercare and ongoing support",
+];
+---
+
+<section class="r-section r-wrap" id="implementation">
+  <div class="r-heading">
+    <p class="r-kicker">Implementation</p>
+    <h2>From discovery to rollout.</h2>
+    <p>
+      Align the plan with your stores, workflows, data and integration
+      requirements.
+    </p>
+  </div>
+  <ol class="r-implementation">
+    {implementation.map((step) => (
+      <li>{step}</li>
+    ))}
+  </ol>
+</section>
+
+<section id="faq" class="r-section r-wrap r-split r-faq">
+  <div class="r-heading">
+    <p class="r-kicker">FAQs</p>
+    <h2>Frequently asked questions.</h2>
+  </div>
+  <div>
+    {faq.map(([question, answer]) => (
+      <details>
+        <summary>
+          {question}
+          <Icon name="chevron" size={19} />
+        </summary>
+        <p>{answer}</p>
+      </details>
+    ))}
+  </div>
+</section>

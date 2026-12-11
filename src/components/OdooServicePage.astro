@@ -1,0 +1,146 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Icon from "./Icon.astro";
+import Faq from "./Faq.astro";
+import { toTopics, type OdooServiceDetail } from "../data/odooServiceDetails";
+import { serviceBySlug } from "../data/navigation";
+
+interface Props {
+  page: { slug: string; title: string; description: string };
+  detail: OdooServiceDetail;
+  path: string;
+}
+
+const { page, detail, path } = Astro.props;
+const heading = detail.heading ?? page.title;
+const faq = toTopics(detail.faq);
+const url = new URL(path, Astro.site ?? "https://hegrix.com").href;
+const schema = {
+  "@type": "Service",
+  "@id": url + "#service",
+  name: heading,
+  serviceType: heading,
+  description: detail.overview,
+  url,
+  mainEntityOfPage: { "@id": url + "#webpage" },
+  provider: { "@id": new URL("/#organization", url).href },
+};
+const contact = "/contact-us/?service=" + encodeURIComponent(page.title);
+---
+
+<Layout
+  title={(detail.title ?? heading) + " | Hegrix"}
+  description={detail.description}
+  path={path}
+  schema={schema}
+  breadcrumbParent={{ name: "Odoo Services", path: "/services/odoo/" }}
+  breadcrumbLabel={heading}
+>
+  <section class="page-hero">
+    <div class="container detail-hero-grid">
+      <div>
+        <h1>{heading}</h1>
+        <p class="lead">{detail.overview}</p>
+        <div class="hero-actions">
+          <a class="button" href={contact} data-event="consultation_click">
+            Discuss your Odoo project <Icon size={17} />
+          </a>
+        </div>
+      </div>
+      <nav class="detail-panel" aria-label="On this page">
+        <h2>On this page</h2>
+        <a class="deliverable" href="#service-scope">Service scope</a>
+        <a class="deliverable" href="#delivery-process">Delivery process</a>
+        <a class="deliverable" href="#example-workflow">Example workflow</a>
+        <slot name="page-links" />
+        <a class="deliverable" href="#service-faq">Frequently asked questions</a>
+        <a class="deliverable" href="#related-services">Related Odoo services</a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="section" id="service-scope">
+    <div class="container">
+      <div class="section-heading">
+        <h2>What the service covers</h2>
+      </div>
+      <div class="card-grid">
+        {detail.scope.map(([title, text]) => (
+          <article class="feature-card">
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section soft-section" id="delivery-process">
+    <div class="container">
+      <div class="section-heading">
+        <h2>How Hegrix delivers the work</h2>
+      </div>
+      <ol class="card-grid delivery-steps" role="list">
+        {detail.delivery.map(([title, text]) => (
+          <li class="feature-card">
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="example-workflow">
+    <div class="container">
+      <div class="section-heading">
+        <h2>Example {heading === "Hire an Odoo Developer" ? "engagement" : "workflow"}</h2>
+        <p>{detail.example}</p>
+        {detail.references && (
+          <ul class="list-rows">
+            {detail.references.map(({ title, href }) => (
+              <li><a class="text-link" href={href}>{title} <Icon size={16} /></a></li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <slot />
+
+  <Faq items={faq} title={heading + " FAQs"} id="service-faq" />
+
+  <section class="section" id="related-services">
+    <div class="container">
+      <div class="section-heading">
+        <h2>Related Odoo services</h2>
+      </div>
+      <div class="card-grid">
+        {detail.related.map((slug) => {
+          const related = serviceBySlug(slug);
+          return (
+            <a class="feature-card" href={`/services/${related.slug}/`}>
+              <h3>{related.title}</h3>
+              <p>{related.description}</p>
+            </a>
+          );
+        })}
+      </div>
+      <div class="hero-actions">
+        <a class="text-link" href="/services/odoo/">See all Odoo services <Icon size={16} /></a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .delivery-steps {
+    padding-inline-start: 0;
+    list-style: none;
+  }
+
+  .detail-panel .deliverable {
+    display: block;
+  }
+</style>

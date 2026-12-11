@@ -1,67 +1,335 @@
-<section class="consultation" id="contact">
-    <div class="container split-wrapper">
-        <div class="info-side">
-            <span class="section-tag" style="color:#FF6B6F; border-color: rgba(255,107,111,0.3)">Let's Collaborate</span>
-            <h2>Have a system requirement? Let's trace a blueprint.</h2>
-            <p>Connect with a solutions architect immediately for direct deployment analysis.</p>
-            <div class="contact-details">
-                <div class="detail-row"><i class="fas fa-envelope"></i><span>info@hegrix.com</span></div>
-                <div class="detail-row"><i class="fas fa-map-marker-alt"></i><span>Plano Tech Corridor, Texas</span></div>
-            </div>
+---
+import { industries, storeCounts } from "../data/retail360";
+
+interface Props {
+  variant?: "retail360";
+}
+const retail = Astro.props.variant === "retail360";
+const turnstile = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "";
+---
+
+<form
+  id={retail ? "retail-demo-request" : "project-inquiry"}
+  class="contact-form lead-form"
+  action="/api/leads/"
+  method="post"
+  aria-label={retail ? "Retail360 demo request" : "Project inquiry"}
+  data-retail={retail ? "" : undefined}
+>
+  <h2 style="font-size:1.5rem;margin-bottom:12px">
+    {retail ? "Request your demo" : "Let’s talk about your project."}
+  </h2>
+  <p class="form-note">
+    {retail
+      ? "Fields marked * are required."
+      : "Tell us what needs to work better. Fields marked * are required."}
+  </p>
+  <div class="form-grid">
+    <label>
+      Full name *
+      <input
+        name="fullName"
+        autocomplete="name"
+        required
+        maxlength="100"
+        placeholder="Your name"
+      />
+    </label>
+    <label>
+      Work email *
+      <input
+        name="email"
+        type="email"
+        autocomplete="email"
+        required
+        pattern={retail ? "[^\\s@]+@[^\\s@]+\\.[^\\s@]+" : undefined}
+        maxlength="254"
+        placeholder="you@company.com"
+      />
+    </label>
+  </div>
+  <div class="form-grid">
+    <label>
+      Company {retail && "*"}
+      <input
+        name="companyName"
+        autocomplete="organization"
+        maxlength="160"
+        required={retail}
+        placeholder={retail ? "Company name" : "Company name (optional)"}
+      />
+    </label>
+    <label>
+      Phone {retail && "*"}
+      <input
+        name="mobileNumber"
+        type="tel"
+        autocomplete="tel"
+        maxlength="30"
+        required={retail}
+        pattern={
+          retail ? "\\+?\\d(?:[\\s\\(\\).\\-]*\\d){6,14}[\\s\\(\\).\\-]*" : undefined
+        }
+        title={
+          retail
+            ? "Enter 7 to 15 digits, including your country code if applicable."
+            : undefined
+        }
+        placeholder={
+          retail ? "Include country code" : "Include country code (optional)"
+        }
+      />
+    </label>
+  </div>
+  {retail ? (
+    <>
+      <input type="hidden" name="leadType" value="retail360-demo" />
+      <div class="form-grid">
+        <label>
+          Number of stores *
+          <select name="storeCount" required>
+            <option value="">Select store count</option>
+            {storeCounts.map((count) => (
+              <option>{count}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Industry *
+          <select name="industry" required>
+            <option value="">Select industry</option>
+            {industries.map(({ name }) => (
+              <option>{name}</option>
+            ))}
+            <option>Other</option>
+          </select>
+        </label>
+      </div>
+      <details class="r-form-extra">
+        <summary>
+          Add details about your setup <span>(optional)</span>
+        </summary>
+        <div class="form-grid">
+          <label>
+            Current POS or ERP
+            <input name="currentSystem" maxlength="160" />
+          </label>
+          <label>
+            eCommerce platform
+            <input name="commercePlatform" maxlength="160" />
+          </label>
+          <label>
+            Approximate SKU count
+            <input
+              name="skuCount"
+              inputmode="numeric"
+              pattern="[0-9]+"
+              maxlength="12"
+            />
+          </label>
+          <label>
+            Number of POS counters
+            <input
+              name="posCounters"
+              inputmode="numeric"
+              pattern="[0-9]+"
+              maxlength="12"
+            />
+          </label>
+          <label>
+            Preferred timeline
+            <input name="timeline" maxlength="160" />
+          </label>
+          <label>
+            Key operational challenges
+            <input name="challenges" maxlength="500" />
+          </label>
         </div>
-        <div class="form-side">
-            <form
-                class="premium-form"
-                action="mailto:info@hegrix.com?subject=Project%20inquiry%20from%20Hegrix.com"
-                method="post"
-                enctype="text/plain"
-            >
-                <div class="input-row">
-                    <div class="input-group"><input type="text" name="name" placeholder="Full Name" required /></div>
-                    <div class="input-group"><input type="email" name="email" placeholder="Corporate Email" required /></div>
-                </div>
-                <div class="input-group"><input type="text" name="organization_domain" placeholder="Organizational Domain Vertical" /></div>
-                <div class="input-group"><textarea name="message" placeholder="Briefly detail your architectural scale requirements..." required></textarea></div>
-                <button type="submit" class="btn-premium" style="justify-content: center; width: 100%;">Transmit Parameters <i class="fas fa-paper-plane"></i></button>
-            </form>
-        </div>
-    </div>
-</section>
-
-<style>
-    .consultation { background: #070E1B; color: var(--white); padding: 120px 0; }
-    .split-wrapper { display: grid; grid-template-cols: 1fr 1fr; gap: 8px; align-items: center; }
-    .info-side { padding-right: 40px; }
-    .info-side h2 { font-size: 2.8rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 20px; line-height: 1.2; }
-    .info-side p { color: #94A3B8; font-size: 1.1rem; margin-bottom: 40px; }
-    
-    .contact-details { display: flex; flex-direction: column; gap: 20px; }
-    .detail-row { display: flex; align-items: center; gap: 15px; font-weight: 500; }
-    .detail-row i { color: var(--accent); font-size: 1.2rem; }
-
-    .premium-form { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.08); padding: 50px; border-radius: 24px; backdrop-filter: blur(20px); }
-    .input-row { display: grid; grid-template-cols: 1fr 1fr; gap: 20px; }
-    .input-group { margin-bottom: 20px; }
-    .premium-form input, .premium-form textarea {
-        width: 100%;
-        background: rgba(255,255,255,0.04);
-        border: 1px solid rgba(255,255,255,0.1);
-        padding: 16px 20px;
-        border-radius: 12px;
-        color: var(--white);
-        font-family: var(--font-main);
-        outline: none;
-        transition: all 0.3s ease;
+        <label>
+          Additional notes<textarea name="message" maxlength="3600"></textarea>
+        </label>
+      </details>
+    </>
+  ) : (
+    <>
+      <label>
+        What can we help with?
+        <select name="service" id="service-interest">
+          <option value="">Help me choose</option>
+          <option>Odoo & ERP</option>
+          <option>AI & automation</option>
+          <option>Custom software</option>
+          <option>Cloud & DevOps</option>
+          <option>eCommerce</option>
+          <option>Hegrix Retail360</option>
+          <option>Real Estate Software Solutions</option>
+          <option>Other</option>
+        </select>
+      </label>
+      <label>
+        Tell us about your project *
+        <textarea
+          name="message"
+          minlength="20"
+          maxlength="5000"
+          required
+          placeholder="What are you trying to improve? Mention current systems, key workflows or a target timeline."
+        ></textarea>
+      </label>
+    </>
+  )}
+  <label class="honeypot" aria-hidden="true">
+    Leave this field empty
+    <input name="website" tabindex="-1" autocomplete="off" />
+  </label>
+  <input type="hidden" name="sourcePage" value={Astro.url.pathname} />
+  <label class="consent">
+    <input name="consent" type="checkbox" value="yes" required />
+    <span>
+      I agree that Hegrix may use these details to respond to my inquiry.{" "}
+      <a href="/privacy-policy/">Privacy policy</a> *
+    </span>
+  </label>
+  {turnstile && <div class="cf-turnstile" data-sitekey={turnstile}></div>}
+  <button class="button" type="submit">
+    {retail ? "Request my demo" : "Send project inquiry"}{" "}
+    <span aria-hidden="true">↗</span>
+  </button>
+  <p class="form-status" role="status" aria-live="polite" tabindex="-1"></p>
+  <noscript>
+    <p class="form-note">
+      Your form will submit securely to our server. You can also email
+      info@hegrix.com.
+      {turnstile &&
+        " Spam verification requires JavaScript; please email us if scripts are disabled."}
+    </p>
+  </noscript>
+</form>
+{turnstile && (
+  <script
+    is:inline
+    src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+    async
+    defer
+  ></script>
+)}
+<script>
+  class InquiryError extends Error {}
+  const form = document.querySelector<HTMLFormElement>(".lead-form");
+  const retail = form?.hasAttribute("data-retail");
+  let lastRequest: { fields: string; id: string } | undefined;
+  if (retail) {
+    form?.addEventListener(
+      "invalid",
+      (event) => {
+        const input = event.target;
+        if (!(
+          input instanceof HTMLInputElement ||
+          input instanceof HTMLSelectElement ||
+          input instanceof HTMLTextAreaElement
+        ))
+          return;
+        const label = input.closest("label");
+        if (!label) return;
+        const details = label.closest("details");
+        if (details) details.open = true;
+        const error =
+          label.querySelector(".r-input-error") ||
+          document.createElement("span");
+        error.id = "demo-error-" + input.name;
+        error.className = "r-input-error";
+        error.textContent = input.validationMessage;
+        label.append(error);
+        input.setAttribute("aria-invalid", "true");
+        input.setAttribute("aria-describedby", error.id);
+      },
+      true,
+    );
+    form?.addEventListener("input", (event) => {
+      const input = event.target;
+      if (
+        !(input instanceof HTMLElement) ||
+        !input.hasAttribute("aria-invalid")
+      )
+        return;
+      input.removeAttribute("aria-invalid");
+      input.removeAttribute("aria-describedby");
+      input.closest("label")?.querySelector(".r-input-error")?.remove();
+    });
+  }
+  const interest = new URLSearchParams(location.search).get("service");
+  const select = form?.querySelector<HTMLSelectElement>("[name=service]");
+  if (interest && select) {
+    const existing = Array.from(select.options).find(
+      (o) => o.value === interest,
+    );
+    if (!existing) {
+      const option = new Option(interest, interest);
+      select.add(option);
     }
-    .premium-form input:focus, .premium-form textarea:focus { border-color: var(--accent); background: rgba(255,255,255,0.07); }
-    .premium-form textarea { height: 120px; resize: none; }
-
-    @media (max-width: 992px) {
-        .split-wrapper { grid-template-cols: 1fr; gap: 60px; }
-        .info-side { padding-right: 0; }
-        .premium-form { padding: 30px; }
+    select.value = interest;
+  }
+  form?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const button = form.querySelector<HTMLButtonElement>(
+      "button[type=submit]",
+    )!;
+    const status = form.querySelector<HTMLElement>(".form-status")!;
+    if (button.disabled) return;
+    const buttonLabel = button.innerHTML;
+    button.disabled = true;
+    button.textContent = retail ? "Sending request…" : "Sending inquiry…";
+    status.textContent = "";
+    status.removeAttribute("data-state");
+    form.setAttribute("aria-busy", "true");
+    try {
+      const data = Object.fromEntries(new FormData(form));
+      data.sourcePage = location.pathname;
+      if (retail && typeof crypto.randomUUID === "function") {
+        const { "cf-turnstile-response": _token, ...fields } = data;
+        const serialized = JSON.stringify(fields);
+        if (lastRequest?.fields !== serialized)
+          lastRequest = { fields: serialized, id: crypto.randomUUID() };
+        data.requestId = lastRequest.id;
+      }
+      const response = await fetch("/api/leads/", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(data),
+        signal: AbortSignal.timeout(20000),
+      });
+      const result = await response.json().catch(() => null);
+      if (!response.ok || typeof result?.message !== "string")
+        throw new InquiryError(
+          (typeof result?.message === "string" && result.message.length < 500
+            ? result.message
+            : "") ||
+            "Your inquiry could not be sent. Please try again or email info@hegrix.com.",
+        );
+      status.dataset.state = "success";
+      status.textContent = result.message;
+      form.reset();
+      lastRequest = undefined;
+      document.dispatchEvent(new Event("hegrix:lead-submitted"));
+    } catch (error) {
+      status.dataset.state = "error";
+      status.textContent =
+        error instanceof Error && error.name === "TimeoutError"
+          ? "The request timed out. Delivery is unconfirmed. Please email info@hegrix.com before sending again."
+          : error instanceof InquiryError
+            ? error.message
+            : "Could not connect. Please email info@hegrix.com.";
+    } finally {
+      button.disabled = false;
+      button.innerHTML = buttonLabel;
+      form.removeAttribute("aria-busy");
+      status.focus();
+      const turnstile = (window as any).turnstile;
+      if (turnstile) turnstile.reset();
     }
-    @media (max-width: 576px) {
-        .input-row { grid-template-cols: 1fr; }
-    }
-</style>
+  });
+</script>

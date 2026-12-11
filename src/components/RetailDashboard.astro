@@ -1,0 +1,175 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+  detailed?: boolean;
+}
+
+const { detailed = false } = Astro.props;
+const metrics = [
+  { label: "Net sales", value: "₹8,42,560", change: "+12.4%" },
+  { label: "Orders", value: "1,284", change: "+8.2%" },
+  { label: "Gross margin", value: "34.8%", change: "+2.1 pp" },
+  ...(detailed
+    ? [
+        { label: "Average order", value: "₹656", change: "+3.9%" },
+        {
+          label: "Inventory value",
+          value: "₹24.8L",
+          change: "Across 3 stores",
+        },
+      ]
+    : []),
+];
+const bars = [
+  [34, 47],
+  [42, 62],
+  [36, 54],
+  [49, 73],
+  [44, 65],
+  [55, 85],
+  [52, 79],
+];
+const rows = detailed
+  ? [
+      ["Canvas Tote", "Central", "168 sold"],
+      ["Everyday Tee", "Northside", "142 sold"],
+      ["Classic Denim", "Riverside", "Low stock"],
+    ]
+  : [
+      ["#R360-1284", "Central", "Paid"],
+      ["#R360-1283", "Online store", "Processing"],
+      ["#R360-1282", "Northside", "Paid"],
+    ];
+---
+
+<figure class:list={["r-dashboard", { "r-dashboard-wide": detailed }]}>
+  <figcaption>
+    Illustrative dashboard <span>·</span> Sample data
+  </figcaption>
+  <div class="r-window">
+    <div class="r-window-top">
+      <span class="r-window-dots" aria-hidden="true">
+        <i></i>
+        <i></i>
+        <i></i>
+      </span>
+      <span>Retail360 workspace</span>
+      <span class="r-window-badge">DEMO</span>
+    </div>
+    <div class="r-workspace">
+      <div class="r-sidebar" aria-hidden="true">
+        <strong>
+          <span class="r-mini-mark">
+            <Icon name="layers" size={13} />
+          </span>{" "}
+          Retail360
+        </strong>
+        <span class="r-sidebar-active">
+          <Icon name="erp" size={13} /> Overview
+        </span>
+        <span>
+          <Icon name="cart" size={13} /> Orders
+        </span>
+        <span>
+          <Icon name="package" size={13} /> Inventory
+        </span>
+        <span>
+          <Icon name="building" size={13} /> Stores
+        </span>
+        <span>
+          <Icon name="chart" size={13} /> Reports
+        </span>
+      </div>
+      <div class="r-dashboard-body">
+        <div class="r-dashboard-title">
+          <div>
+            <strong>
+              {detailed ? "Performance report" : "Sales overview"}
+            </strong>
+            <small>June 3–9 · Weekly view</small>
+          </div>
+          <span class="r-store">
+            <Icon name="building" size={12} /> All stores{" "}
+            <Icon name="chevron" size={10} />
+          </span>
+        </div>
+        <dl class="r-metrics">
+          {metrics.map(({ label, value, change }) => (
+            <div>
+              <dt>{label}</dt>
+              <dd>{value}<small>{change}</small></dd>
+            </div>
+          ))}
+        </dl>
+        <div class="r-dashboard-panels">
+          <div class="r-chart">
+            <div class="r-panel-label">
+              <strong>Revenue trend</strong>
+              <small>This week</small>
+            </div>
+            <div
+              class="r-chart-content"
+              role="img"
+              aria-label="Sample revenue generally increases throughout the week, peaking on Saturday."
+            >
+              <div class="r-axis" aria-hidden="true">
+                <span>₹2L</span>
+                <span>₹1L</span>
+                <span>₹0</span>
+              </div>
+              <div class="r-chart-grid" aria-hidden="true">
+                {bars.map(([previous, current], i) => (
+                  <div>
+                    <div class="r-bars">
+                      <i style={`--bar: ${previous}%`}></i>
+                      <i style={`--bar: ${current}%`}></i>
+                    </div>
+                    <span>{["M", "T", "W", "T", "F", "S", "S"][i]}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+          <div class="r-inventory">
+            <strong>{detailed ? "Sales by store" : "Inventory status"}</strong>
+            {(detailed
+              ? [
+                  ["Central", "₹4.2L"],
+                  ["Northside", "₹2.8L"],
+                  ["Riverside", "₹1.4L"],
+                ]
+              : [
+                  ["In stock", "1,208"],
+                  ["Low stock", "24"],
+                  ["Out of stock", "8"],
+                ]
+            ).map(([label, value]) => (
+              <div>
+                <span>
+                  <i></i>
+                  {label}
+                </span>
+                <b>{value}</b>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div class="r-orders">
+          <strong>
+            {detailed ? "Top products & stock alerts" : "Recent orders"}
+          </strong>
+          <ul>
+            {rows.map(([name, store, state]) => (
+              <li>
+                <b>{name}</b>
+                <span>{store}</span>
+                <small>{state}</small>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</figure>

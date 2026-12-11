@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="520" viewBox="0 0 480 520">
+  <title>A shared roadmap</title>
+  <desc>Business goals and engineering decisions meet in a shared roadmap that defines the first release, review milestones, and the support plan.</desc>
+  <defs>
+    <radialGradient id="glow" cx=".5" cy=".52" r=".53">
+      <stop stop-color="#005da5" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#081d30" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#bfe1ff" opacity=".18"/>
+    </pattern>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dy="8" stdDeviation="10" flood-color="#081d30" flood-opacity=".46"/>
+    </filter>
+  </defs>
+
+  <rect width="480" height="520" fill="#081d30"/>
+  <rect width="480" height="520" fill="url(#glow)"/>
+  <rect x="16" y="16" width="448" height="488" rx="19" fill="url(#dots)" stroke="#5285b1" stroke-opacity=".4"/>
+
+  <g fill="none" stroke="#87c5f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M129 182v26q0 12 12 12h87q12 0 12 12v18"/>
+    <path d="M351 182v26q0 12-12 12h-87q-12 0-12 12"/>
+    <path d="m234 244 6 6 6-6"/>
+  </g>
+  <g fill="#bfe1ff">
+    <circle cx="129" cy="187" r="4"/>
+    <circle cx="351" cy="187" r="4"/>
+  </g>
+
+  <g font-family="Inter, system-ui, sans-serif">
+    <g transform="translate(38 65)">
+      <rect width="182" height="118" rx="15" fill="#102e4a" stroke="#5285b1"/>
+      <rect x="15" y="14" width="34" height="34" rx="8" fill="#005da5"/>
+      <path d="M23 38V24m0 14h17m-14-4 4-5 4 2 5-6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="15" y="73" fill="#fff" font-size="18" font-weight="700">Business goals</text>
+      <text x="15" y="97" fill="#bfe1ff" font-size="13">What needs to improve?</text>
+    </g>
+    <g transform="translate(260 65)">
+      <rect width="182" height="118" rx="15" fill="#102e4a" stroke="#5285b1"/>
+      <rect x="15" y="14" width="34" height="34" rx="8" fill="#005da5"/>
+      <path d="m27 25-5 6 5 6m10-12 5 6-5 6m-3-13-4 14" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="15" y="73" fill="#fff" font-size="18" font-weight="700">Engineering plan</text>
+      <text x="15" y="97" fill="#bfe1ff" font-size="13">What should we build?</text>
+    </g>
+
+    <g transform="translate(62 267)">
+      <rect width="356" height="186" rx="17" fill="#fff" filter="url(#shadow)"/>
+      <text x="23" y="38" fill="#081d30" font-size="21" font-weight="750">Shared roadmap</text>
+      <path d="M0 55h356" stroke="#dce5ec"/>
+      <path d="M39 83v75" stroke="#bfdaf0" stroke-width="2"/>
+      <g fill="#e8f3fc">
+        <rect x="23" y="69" width="32" height="26" rx="7"/>
+        <rect x="23" y="107" width="32" height="26" rx="7"/>
+        <rect x="23" y="145" width="32" height="26" rx="7"/>
+      </g>
+      <g fill="none" stroke="#005da5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m35 82 3 3 5-6"/>
+        <path d="m35 120 3 3 5-6"/>
+        <path d="m35 158 3 3 5-6"/>
+      </g>
+      <g fill="#142638" font-size="16" font-weight="630">
+        <text x="68" y="88">First release</text>
+        <text x="68" y="126">Review milestones</text>
+        <text x="68" y="164">Launch and support plan</text>
+      </g>
+    </g>
+  </g>
+</svg>

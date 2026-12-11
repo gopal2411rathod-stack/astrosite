@@ -1,0 +1,121 @@
+---
+import Layout from "../layouts/Layout.astro";
+import FinalCta from "./FinalCta.astro";
+interface Props {
+  caseStudies?: boolean;
+}
+const { caseStudies = false } = Astro.props;
+const examples = [
+  {
+    title: "Connected retail operations",
+    tag: "Retail & ERP",
+    href: "/hegrix-retail360/",
+    image: "/images/odoo-erp-dashboard.webp",
+    challenge:
+      "Store, warehouse and online teams working from different stock records.",
+    approach:
+      "Scope shared inventory, point of sale, purchasing and reporting with defined data ownership.",
+  },
+  {
+    title: "A clearer property customer journey",
+    tag: "Property & CRM",
+    href: "/real-estate-software-solutions/",
+    image: "/images/real-estate-saas-dashboard.webp",
+    challenge:
+      "Property inquiries, listings and follow-ups scattered across separate tools.",
+    approach:
+      "Connect listing information, lead stages, documents and customer communication.",
+  },
+];
+---
+
+<Layout
+  title={
+    caseStudies
+      ? "Software Case Studies & Project Discussions | Hegrix"
+      : "Software Portfolio & Solution Concepts | Hegrix"
+  }
+  description={
+    caseStudies
+      ? "Discuss relevant Hegrix project experience and explore clearly labeled implementation scenarios for ERP, retail, property platforms and AI automation."
+      : "Explore Hegrix solution concepts for retail operations, property platforms and connected workflows. See illustrative interfaces and discuss your project."
+  }
+  path={caseStudies ? "/case-studies/" : "/portfolio/"}
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">
+        {caseStudies ? "Project evidence" : "Our work & solution thinking"}
+      </p>
+      <h1>
+        {caseStudies
+          ? "Understand the approach. Ask for the evidence."
+          : "See the possibilities. Shape your next platform."}
+      </h1>
+      <p class="lead">
+        {caseStudies
+          ? "The scenarios below explain how a solution could be approached. They are illustrative, not verified client engagements or measured results. Contact us to discuss relevant experience and the evidence available for your project."
+          : "Explore illustrative interfaces and implementation concepts. Each solution starts with a business challenge and a workflow your team can validate."}
+      </p>
+      <div class="hero-actions">
+        <a class="button" href="/contact-us/">
+          Discuss a similar project ↗
+        </a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="work-grid">
+        {examples.map((e) => (
+          <article class="work-card">
+            <a href={e.href}>
+              <div class="work-image">
+                <img
+                  src={e.image}
+                  srcset={`${e.image.replace(".webp", "-640.webp")} 640w, ${e.image} 1024w`}
+                  sizes="(max-width: 700px) calc(100vw - 40px), 590px"
+                  decoding="async"
+                  width="1024"
+                  height="1024"
+                  alt={"Illustrative interface: " + e.title}
+                  loading="lazy"
+                />
+              </div>
+            </a>
+            <div class="work-copy">
+              <p class="eyebrow">{e.tag} · Illustrative scenario</p>
+              <h2 style="font-size:1.6rem">{e.title}</h2>
+              <p>
+                <strong>Business challenge:</strong> {e.challenge}
+              </p>
+              <p>
+                <strong>Proposed approach:</strong> {e.approach}
+              </p>
+              <p>
+                <strong>What to validate:</strong> User adoption, data accuracy,
+                processing time and exception handling against an agreed
+                baseline.
+              </p>
+              <a class="text-link" href={e.href}>
+                Explore the solution ↗
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="callout">
+        <h2 style="font-size:1.3rem">
+          Make proof part of your project discussion.
+        </h2>
+        <p>
+          Ask about relevant technical work, implementation constraints,
+          reference availability and how outcomes will be measured. Client
+          names, screenshots, testimonials and results should be published only
+          with supporting evidence and permission.
+        </p>
+      </div>
+    </div>
+  </section>
+  <FinalCta />
+</Layout>

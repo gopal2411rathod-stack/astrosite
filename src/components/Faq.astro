@@ -1,0 +1,41 @@
+---
+interface Props {
+  items: { title: string; text: string }[];
+  title?: string;
+  id?: string;
+  openFirst?: boolean;
+}
+const {
+  items,
+  title = "A little clarity before we begin.",
+  id,
+  openFirst = false,
+} = Astro.props;
+const headingId = id && `${id}-title`;
+---
+
+<section class="section soft-section" id={id} aria-labelledby={headingId}>
+  <div class="container faq-layout">
+    <slot name="intro">
+      <div>
+        <p class="eyebrow">Questions, answered</p>
+        <h2 id={headingId}>{title}</h2>
+        <p class="muted">Have something specific in mind?</p>
+        <a class="text-link" href="/contact-us/">
+          Talk to our team ↗
+        </a>
+      </div>
+    </slot>
+    <div class="faq-list">
+      {items.map((item, index) => (
+        <details open={openFirst && index === 0}>
+          <summary>
+            {item.title}
+            <span aria-hidden="true">+</span>
+          </summary>
+          <p>{item.text}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

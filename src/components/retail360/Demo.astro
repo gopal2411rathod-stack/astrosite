@@ -1,0 +1,25 @@
+---
+import Icon from "../Icon.astro";
+import ContactForm from "../ContactForm.astro";
+interface Props {
+  standalone?: boolean;
+}
+const Heading = Astro.props.standalone ? "h1" : "h2";
+---
+
+<section id="demo" class="r-section r-demo r-dark">
+  <div class="r-wrap r-split">
+    <div class="r-heading">
+      <p class="r-kicker">Book a demo</p>
+      <Heading>See how Retail360 could work for your business.</Heading>
+      <p>
+        Request a personalized walkthrough for your stores, products, workflows
+        and integration needs.
+      </p>
+      <a class="r-text-link" href="mailto:info@hegrix.com">
+        info@hegrix.com <Icon size={17} />
+      </a>
+    </div>
+    <ContactForm variant="retail360" />
+  </div>
+</section>

@@ -1,0 +1,7 @@
+{
+  "staticHtmlPages": 108,
+  "publicFiles": 149,
+  "privateCredentialLeak": false,
+  "redirectRoutes": "server-rendered 301 responses",
+  "errors": []
+}

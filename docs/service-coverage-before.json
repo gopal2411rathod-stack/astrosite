@@ -1,0 +1,373 @@
+[
+  {
+    "slug": "odoo-development",
+    "title": "Odoo Development",
+    "status": 200,
+    "location": null,
+    "inNavigation": true
+  },
+  {
+    "slug": "odoo-consulting-services",
+    "title": "Odoo Consulting Services",
+    "status": 200,
+    "location": null,
+    "inNavigation": false
+  },
+  {
+    "slug": "hire-odoo-developer",
+    "title": "Hire Odoo Developer",
+    "status": 200,
+    "location": null,
+    "inNavigation": false
+  },
+  {
+    "slug": "odoo-implementation-services",
+    "title": "Odoo Implementation Services",
+    "status": 200,
+    "location": null,
+    "inNavigation": false
+  },
+  {
+    "slug": "odoo-migration-services",
+    "title": "Odoo Migration Services",
+    "status": 200,
+    "location": null,
+    "inNavigation": false
+  },
+  {
+    "slug": "odoo-customization-services",
+    "title": "Odoo Customization Services",
+    "status": 200,
+    "location": null,
+    "inNavigation": false
+  },
+  {
+    "slug": "odoo-custom-app-development",
+    "title": "Odoo Custom App Development",
+    "status": 200,
+    "location": null,
+    "inNavigation": false
+  },
+  {
+    "slug": "odoo-theme-development-services",
+    "title": "Odoo Theme Development Services",
+    "status": 200,
+    "location": null,
+    "inNavigation": false
+  },
+  {
+    "slug": "odoo-multi-platform-integration",
+    "title": "Odoo Multi-Platform Integration",
+    "status": 200,
+    "location": null,
+    "inNavigation": false
+  },
+  {
+    "slug": "odoo-payment-method-development",
+    "title": "Odoo Payment Method Development",
+    "status": 200,
+    "location": null,
+    "inNavigation": false
+  },
+  {
+    "slug": "odoo-shipping-method-development",
+    "title": "Odoo Shipping Method Development",
+    "status": 200,
+    "location": null,
+    "inNavigation": false
+  },
+  {
+    "slug": "odoo-saas-development",
+    "title": "Odoo SaaS Development",
+    "status": 200,
+    "location": null,
+    "inNavigation": false
+  },
+  {
+    "slug": "odoo-mobile-app-development",
+    "title": "Odoo Mobile App Development",
+    "status": 200,
+    "location": null,
+    "inNavigation": false
+  },
+  {
+    "slug": "odoo-support-maintenance-services",
+    "title": "Odoo Support & Maintenance Services",
+    "status": 200,
+    "location": null,
+    "inNavigation": false
+  },
+  {
+    "slug": "ai-chatbots",
+    "title": "AI Chatbots",
+    "status": 200,
+    "location": null,
+    "inNavigation": false
+  },
+  {
+    "slug": "generative-ai",
+    "title": "Generative AI",
+    "status": 200,
+    "location": null,
+    "inNavigation": false
+  },
+  {
+    "slug": "machine-learning",
+    "title": "Machine Learning",
+    "status": 200,
+    "location": null,
+    "inNavigation": false
+  },
+  {
+    "slug": "computer-vision",
+    "title": "Computer Vision",
+    "status": 200,
+    "location": null,
+    "inNavigation": false
+  },
+  {
+    "slug": "nlp-solutions",
+    "title": "NLP Solutions",
+    "status": 200,
+    "location": null,
+    "inNavigation": false
+  },
+  {
+    "slug": "workflow-automation",
+    "title": "Workflow Automation",
+    "status": 200,
+    "location": null,
+    "inNavigation": false
+  },
+  {
+    "slug": "aws",
+    "title": "AWS",
+    "status": 200,
+    "location": null,
+    "inNavigation": false
+  },
+  {
+    "slug": "microsoft-azure",
+    "title": "Microsoft Azure",
+    "status": 200,
+    "location": null,
+    "inNavigation": false
+  },
+  {
+    "slug": "google-cloud",
+    "title": "Google Cloud",
+    "status": 200,
+    "location": null,
+    "inNavigation": false
+  },
+  {
+    "slug": "devops",
+    "title": "DevOps",
+    "status": 200,
+    "location": null,
+    "inNavigation": false
+  },
+  {
+    "slug": "kubernetes",
+    "title": "Kubernetes",
+    "status": 200,
+    "location": null,
+    "inNavigation": false
+  },
+  {
+    "slug": "docker",
+    "title": "Docker",
+    "status": 200,
+    "location": null,
+    "inNavigation": false
+  },
+  {
+    "slug": "digital-marketing-services",
+    "title": "Digital Marketing Services",
+    "status": 200,
+    "location": null,
+    "inNavigation": false
+  },
+  {
+    "slug": "search-engine-optimization",
+    "title": "Search Engine Optimization",
+    "status": 200,
+    "location": null,
+    "inNavigation": false
+  },
+  {
+    "slug": "seo",
+    "title": "SEO",
+    "status": 301,
+    "location": "/services/search-engine-optimization/",
+    "inNavigation": false
+  },
+  {
+    "slug": "paid-advertising",
+    "title": "Paid Advertising",
+    "status": 200,
+    "location": null,
+    "inNavigation": false
+  },
+  {
+    "slug": "google-ads",
+    "title": "Google Ads",
+    "status": 200,
+    "location": null,
+    "inNavigation": false
+  },
+  {
+    "slug": "social-media-marketing",
+    "title": "Social Media Marketing",
+    "status": 200,
+    "location": null,
+    "inNavigation": false
+  },
+  {
+    "slug": "specialized-ecommerce-seo",
+    "title": "Specialized eCommerce SEO",
+    "status": 200,
+    "location": null,
+    "inNavigation": false
+  },
+  {
+    "slug": "email-marketing",
+    "title": "Email Marketing",
+    "status": 200,
+    "location": null,
+    "inNavigation": false
+  },
+  {
+    "slug": "content-marketing",
+    "title": "Content Marketing",
+    "status": 200,
+    "location": null,
+    "inNavigation": false
+  },
+  {
+    "slug": "conversion-rate-optimization",
+    "title": "Conversion Rate Optimization",
+    "status": 200,
+    "location": null,
+    "inNavigation": false
+  },
+  {
+    "slug": "brand-management",
+    "title": "Brand Management",
+    "status": 200,
+    "location": null,
+    "inNavigation": false
+  },
+  {
+    "slug": "influencer-marketing",
+    "title": "Influencer Marketing",
+    "status": 200,
+    "location": null,
+    "inNavigation": false
+  },
+  {
+    "slug": "analytics",
+    "title": "Analytics",
+    "status": 200,
+    "location": null,
+    "inNavigation": false
+  },
+  {
+    "slug": "react-development",
+    "title": "React Development",
+    "status": 200,
+    "location": null,
+    "inNavigation": false
+  },
+  {
+    "slug": "next-js-development",
+    "title": "Next.js Development",
+    "status": 200,
+    "location": null,
+    "inNavigation": false
+  },
+  {
+    "slug": "laravel-development",
+    "title": "Laravel Development",
+    "status": 200,
+    "location": null,
+    "inNavigation": false
+  },
+  {
+    "slug": "php-development",
+    "title": "PHP Development",
+    "status": 200,
+    "location": null,
+    "inNavigation": false
+  },
+  {
+    "slug": "node-js-development",
+    "title": "Node.js Development",
+    "status": 200,
+    "location": null,
+    "inNavigation": false
+  },
+  {
+    "slug": "custom-website-development",
+    "title": "Custom Website Development",
+    "status": 200,
+    "location": null,
+    "inNavigation": false
+  },
+  {
+    "slug": "cms-development",
+    "title": "CMS Development",
+    "status": 200,
+    "location": null,
+    "inNavigation": false
+  },
+  {
+    "slug": "api-development",
+    "title": "API Development",
+    "status": 200,
+    "location": null,
+    "inNavigation": false
+  },
+  {
+    "slug": "custom-software-development",
+    "title": "Custom Software Development",
+    "status": 200,
+    "location": null,
+    "inNavigation": true
+  },
+  {
+    "slug": "ecommerce-development",
+    "title": "eCommerce Development",
+    "status": 200,
+    "location": null,
+    "inNavigation": true
+  },
+  {
+    "slug": "marketplace-development",
+    "title": "Marketplace Development",
+    "status": 200,
+    "location": null,
+    "inNavigation": false
+  },
+  {
+    "slug": "erp-crm-development",
+    "title": "ERP & CRM Development",
+    "status": 200,
+    "location": null,
+    "inNavigation": false
+  },
+  {
+    "slug": "ai-automation",
+    "title": "AI & Automation",
+    "status": 200,
+    "location": null,
+    "inNavigation": true
+  },
+  {
+    "slug": "cloud-devops",
+    "title": "Cloud & DevOps",
+    "status": 200,
+    "location": null,
+    "inNavigation": true
+  }
+]

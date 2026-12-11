@@ -1,0 +1,1509 @@
+{
+  "generatedAt": "2026-11-03T19:51:58.279Z",
+  "base": "http://localhost:4321",
+  "pages": 102,
+  "assetsAndURLs": 193,
+  "errors": [],
+  "warnings": [],
+  "results": [
+    {
+      "path": "/",
+      "title": "Hegrix | Odoo ERP, AI Automation & Custom Software",
+      "descriptionLength": 155,
+      "h1": "\nBuild smarter.\n\nAutomate better.\n Scale faster. ",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "FAQPage"
+      ],
+      "htmlBytes": 269842
+    },
+    {
+      "path": "/about-us/",
+      "title": "About Hegrix | Business-First Software Engineering",
+      "descriptionLength": 150,
+      "h1": "\nTechnology with purpose.\n\nProgress with clarity.\n",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "htmlBytes": 226633
+    },
+    {
+      "path": "/blog/",
+      "title": "Software, Odoo ERP & AI Insights | Hegrix",
+      "descriptionLength": 151,
+      "h1": "\nBetter questions.\n\nSmarter technology decisions.\n",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "htmlBytes": 225374
+    },
+    {
+      "path": "/blog/choose-software-development-partner/",
+      "title": "How to Choose a Software Development Partner | Hegrix Insights",
+      "descriptionLength": 106,
+      "h1": "How to Choose a Software Development Partner",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "htmlBytes": 223292
+    },
+    {
+      "path": "/blog/core-web-vitals-for-b2b-websites/",
+      "title": "Core Web Vitals for B2B Websites | Hegrix Insights",
+      "descriptionLength": 114,
+      "h1": "Core Web Vitals for B2B Websites",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "htmlBytes": 223809
+    },
+    {
+      "path": "/blog/erp-integration-mistakes-growing-teams/",
+      "title": "ERP Integration Mistakes That Slow Growing Teams | Hegrix Insights",
+      "descriptionLength": 162,
+      "h1": "ERP Integration Mistakes That Slow Growing Teams",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "htmlBytes": 240698
+    },
+    {
+      "path": "/blog/marketplace-features-buyers-expect/",
+      "title": "Marketplace Features Buyers Expect | Hegrix Insights",
+      "descriptionLength": 116,
+      "h1": "Marketplace Features Buyers Expect",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "htmlBytes": 223220
+    },
+    {
+      "path": "/blog/plan-scalable-b2b-commerce-platform/",
+      "title": "How to Plan a Scalable B2B Commerce Platform | Hegrix Insights",
+      "descriptionLength": 114,
+      "h1": "How to Plan a Scalable B2B Commerce Platform",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "htmlBytes": 223688
+    },
+    {
+      "path": "/blog/where-ai-automation-creates-business-value/",
+      "title": "Where AI Automation Creates Business Value | Hegrix Insights",
+      "descriptionLength": 108,
+      "h1": "Where AI Automation Creates Business Value",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "htmlBytes": 223351
+    },
+    {
+      "path": "/careers/",
+      "title": "Careers at Hegrix | Software and Digital Product Jobs",
+      "descriptionLength": 101,
+      "h1": "Build meaningful software with Hegrix.",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "htmlBytes": 218973
+    },
+    {
+      "path": "/case-studies/",
+      "title": "Software Case Studies & Project Discussions | Hegrix",
+      "descriptionLength": 150,
+      "h1": " Understand the approach. Ask for the evidence. ",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "htmlBytes": 220698
+    },
+    {
+      "path": "/contact-us/",
+      "title": "Contact Hegrix | Free Software & ERP Consultation",
+      "descriptionLength": 146,
+      "h1": "\nA clearer path starts\n\nwith your challenge.\n",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "htmlBytes": 221293
+    },
+    {
+      "path": "/faq/",
+      "title": "Software Development FAQ | Hegrix",
+      "descriptionLength": 118,
+      "h1": "Questions before we start?",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "htmlBytes": 221473
+    },
+    {
+      "path": "/hegrix-retail360/",
+      "title": "Hegrix Retail360 | Hegrix",
+      "descriptionLength": 148,
+      "h1": " Your entire retail operation. One connected view. ",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 225339
+    },
+    {
+      "path": "/industries/",
+      "title": "Industry Software Solutions | Hegrix",
+      "descriptionLength": 137,
+      "h1": "Your industry. Your workflows. Your solution.",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "htmlBytes": 224415
+    },
+    {
+      "path": "/industries/advertising/",
+      "title": "Advertising Software Solutions | Hegrix",
+      "descriptionLength": 111,
+      "h1": "Advertising Software Solutions",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 239581
+    },
+    {
+      "path": "/industries/automobile/",
+      "title": "Automobile Software Solutions | Hegrix",
+      "descriptionLength": 108,
+      "h1": "Automobile Software Solutions",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 239706
+    },
+    {
+      "path": "/industries/automotive/",
+      "title": "Automotive ERP Software Solutions | Hegrix",
+      "descriptionLength": 97,
+      "h1": "Automotive ERP Software Solutions",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 239644
+    },
+    {
+      "path": "/industries/diamond-jewelry/",
+      "title": "Diamond & Jewelry Software Solutions | Hegrix",
+      "descriptionLength": 116,
+      "h1": "Diamond & Jewelry Software Solutions",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 239798
+    },
+    {
+      "path": "/industries/education/",
+      "title": "Education Software Solutions | Hegrix",
+      "descriptionLength": 94,
+      "h1": "Education Software Solutions",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 233288
+    },
+    {
+      "path": "/industries/finance/",
+      "title": "Finance Software Solutions | Hegrix",
+      "descriptionLength": 91,
+      "h1": "Finance Software Solutions",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 233211
+    },
+    {
+      "path": "/industries/healthcare/",
+      "title": "Healthcare Software Solutions | Hegrix",
+      "descriptionLength": 85,
+      "h1": "Healthcare Software Solutions",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 233270
+    },
+    {
+      "path": "/industries/logistics/",
+      "title": "Logistics Software Solutions | Hegrix",
+      "descriptionLength": 80,
+      "h1": "Logistics Software Solutions",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 239400
+    },
+    {
+      "path": "/industries/manufacturing/",
+      "title": "Manufacturing Software Solutions | Hegrix",
+      "descriptionLength": 103,
+      "h1": "Manufacturing Software Solutions",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 233434
+    },
+    {
+      "path": "/industries/media-entertainment/",
+      "title": "Media & Entertainment Software Solutions | Hegrix",
+      "descriptionLength": 104,
+      "h1": "Media & Entertainment Software Solutions",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 239765
+    },
+    {
+      "path": "/industries/real-estate/",
+      "title": "Real Estate Industry Software & Portals | Hegrix",
+      "descriptionLength": 76,
+      "h1": "Real Estate Software Solutions",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 239535
+    },
+    {
+      "path": "/industries/retail/",
+      "title": "Retail Software Solutions | Hegrix",
+      "descriptionLength": 96,
+      "h1": "Retail Software Solutions",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 233281
+    },
+    {
+      "path": "/industries/travel-hospitality/",
+      "title": "Travel & Hospitality Software Solutions | Hegrix",
+      "descriptionLength": 88,
+      "h1": "Travel & Hospitality Software Solutions",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 233491
+    },
+    {
+      "path": "/portfolio/",
+      "title": "Software Portfolio & Solution Concepts | Hegrix",
+      "descriptionLength": 153,
+      "h1": " See the possibilities. Shape your next platform. ",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "htmlBytes": 220623
+    },
+    {
+      "path": "/privacy-policy/",
+      "title": "Privacy Policy | Hegrix",
+      "descriptionLength": 115,
+      "h1": "Privacy Policy",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "htmlBytes": 215935
+    },
+    {
+      "path": "/real-estate-software-solutions/",
+      "title": "Real Estate Software Solutions | Hegrix",
+      "descriptionLength": 150,
+      "h1": " From first inquiry to lasting customer relationships. ",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 225634
+    },
+    {
+      "path": "/services/",
+      "title": "Software Development Services | Hegrix",
+      "descriptionLength": 147,
+      "h1": "The expertise to move your business forward.",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "htmlBytes": 268502
+    },
+    {
+      "path": "/services/ai-automation/",
+      "title": "AI & Automation | Hegrix",
+      "descriptionLength": 98,
+      "h1": "AI & Automation",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 236919
+    },
+    {
+      "path": "/services/ai-chatbots/",
+      "title": "AI Chatbots | Hegrix",
+      "descriptionLength": 106,
+      "h1": "AI Chatbots",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 236916
+    },
+    {
+      "path": "/services/analytics/",
+      "title": "Analytics | Hegrix",
+      "descriptionLength": 103,
+      "h1": "Analytics",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 236924
+    },
+    {
+      "path": "/services/api-development/",
+      "title": "API Development | Hegrix",
+      "descriptionLength": 99,
+      "h1": "API Development",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 236839
+    },
+    {
+      "path": "/services/aws/",
+      "title": "AWS | Hegrix",
+      "descriptionLength": 106,
+      "h1": "AWS",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 236712
+    },
+    {
+      "path": "/services/brand-management/",
+      "title": "Brand Management | Hegrix",
+      "descriptionLength": 124,
+      "h1": "Brand Management",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 237221
+    },
+    {
+      "path": "/services/cloud-devops/",
+      "title": "Cloud & DevOps | Hegrix",
+      "descriptionLength": 101,
+      "h1": "Cloud & DevOps",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 236871
+    },
+    {
+      "path": "/services/cms-development/",
+      "title": "CMS Development | Hegrix",
+      "descriptionLength": 98,
+      "h1": "CMS Development",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 236826
+    },
+    {
+      "path": "/services/computer-vision/",
+      "title": "Computer Vision | Hegrix",
+      "descriptionLength": 103,
+      "h1": "Computer Vision",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 236985
+    },
+    {
+      "path": "/services/content-marketing/",
+      "title": "Content Marketing | Hegrix",
+      "descriptionLength": 110,
+      "h1": "Content Marketing",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 237153
+    },
+    {
+      "path": "/services/conversion-rate-optimization/",
+      "title": "Conversion Rate Optimization | Hegrix",
+      "descriptionLength": 117,
+      "h1": "Conversion Rate Optimization",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 237427
+    },
+    {
+      "path": "/services/custom-software-development/",
+      "title": "Custom Software Development | Hegrix",
+      "descriptionLength": 105,
+      "h1": "Custom Software Development",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 237174
+    },
+    {
+      "path": "/services/custom-website-development/",
+      "title": "Custom Website Development | Hegrix",
+      "descriptionLength": 106,
+      "h1": "Custom Website Development",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 237126
+    },
+    {
+      "path": "/services/devops/",
+      "title": "DevOps | Hegrix",
+      "descriptionLength": 98,
+      "h1": "DevOps",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 236690
+    },
+    {
+      "path": "/services/digital-marketing-services/",
+      "title": "Digital Marketing Services | Hegrix",
+      "descriptionLength": 146,
+      "h1": "Digital Marketing Services",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 237571
+    },
+    {
+      "path": "/services/docker/",
+      "title": "Docker | Hegrix",
+      "descriptionLength": 98,
+      "h1": "Docker",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 236663
+    },
+    {
+      "path": "/services/ecommerce-development/",
+      "title": "eCommerce Development | Hegrix",
+      "descriptionLength": 89,
+      "h1": "eCommerce Development",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 236897
+    },
+    {
+      "path": "/services/email-marketing/",
+      "title": "Email Marketing | Hegrix",
+      "descriptionLength": 99,
+      "h1": "Email Marketing",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 237019
+    },
+    {
+      "path": "/services/erp-crm-development/",
+      "title": "ERP & CRM Development | Hegrix",
+      "descriptionLength": 92,
+      "h1": "ERP & CRM Development",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 237056
+    },
+    {
+      "path": "/services/generative-ai/",
+      "title": "Generative AI | Hegrix",
+      "descriptionLength": 114,
+      "h1": "Generative AI",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 237022
+    },
+    {
+      "path": "/services/google-ads/",
+      "title": "Google Ads | Hegrix",
+      "descriptionLength": 99,
+      "h1": "Google Ads",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 236893
+    },
+    {
+      "path": "/services/google-cloud/",
+      "title": "Google Cloud | Hegrix",
+      "descriptionLength": 108,
+      "h1": "Google Cloud",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 236857
+    },
+    {
+      "path": "/services/hire-odoo-developer/",
+      "title": "Hire Odoo Developer | Hegrix",
+      "descriptionLength": 103,
+      "h1": "Hire Odoo Developer",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 237403
+    },
+    {
+      "path": "/services/influencer-marketing/",
+      "title": "Influencer Marketing | Hegrix",
+      "descriptionLength": 124,
+      "h1": "Influencer Marketing",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 237345
+    },
+    {
+      "path": "/services/kubernetes/",
+      "title": "Kubernetes | Hegrix",
+      "descriptionLength": 98,
+      "h1": "Kubernetes",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 236750
+    },
+    {
+      "path": "/services/laravel-development/",
+      "title": "Laravel Development | Hegrix",
+      "descriptionLength": 97,
+      "h1": "Laravel Development",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 236907
+    },
+    {
+      "path": "/services/machine-learning/",
+      "title": "Machine Learning | Hegrix",
+      "descriptionLength": 114,
+      "h1": "Machine Learning",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 237041
+    },
+    {
+      "path": "/services/marketplace-development/",
+      "title": "Marketplace Development | Hegrix",
+      "descriptionLength": 91,
+      "h1": "Marketplace Development",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 236922
+    },
+    {
+      "path": "/services/microsoft-azure/",
+      "title": "Microsoft Azure | Hegrix",
+      "descriptionLength": 103,
+      "h1": "Microsoft Azure",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 236869
+    },
+    {
+      "path": "/services/next-js-development/",
+      "title": "Next.js Development | Hegrix",
+      "descriptionLength": 112,
+      "h1": "Next.js Development",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 237009
+    },
+    {
+      "path": "/services/nlp-solutions/",
+      "title": "NLP Solutions | Hegrix",
+      "descriptionLength": 109,
+      "h1": "NLP Solutions",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 236953
+    },
+    {
+      "path": "/services/node-js-development/",
+      "title": "Node.js Development | Hegrix",
+      "descriptionLength": 84,
+      "h1": "Node.js Development",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 236754
+    },
+    {
+      "path": "/services/odoo-api-development/",
+      "title": "Odoo API Development | Hegrix",
+      "descriptionLength": 129,
+      "h1": "Odoo API Development",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 237623
+    },
+    {
+      "path": "/services/odoo-consulting-services/",
+      "title": "Odoo Consulting Services | Hegrix",
+      "descriptionLength": 99,
+      "h1": "Odoo Consulting Services",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 237448
+    },
+    {
+      "path": "/services/odoo-custom-app-development/",
+      "title": "Odoo Custom App Development | Hegrix",
+      "descriptionLength": 103,
+      "h1": "Odoo Custom App Development",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 237513
+    },
+    {
+      "path": "/services/odoo-customization-services/",
+      "title": "Odoo Customization Services | Hegrix",
+      "descriptionLength": 92,
+      "h1": "Odoo Customization Services",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 237405
+    },
+    {
+      "path": "/services/odoo-development/",
+      "title": "Odoo Development | Hegrix",
+      "descriptionLength": 106,
+      "h1": "Odoo Development",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 237364
+    },
+    {
+      "path": "/services/odoo-ecommerce-development/",
+      "title": "Odoo eCommerce Development | Hegrix",
+      "descriptionLength": 126,
+      "h1": "Odoo eCommerce Development",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 237711
+    },
+    {
+      "path": "/services/odoo-erp-development/",
+      "title": "Odoo ERP Development | Hegrix",
+      "descriptionLength": 133,
+      "h1": "Odoo ERP Development",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 237743
+    },
+    {
+      "path": "/services/odoo-hosting-deployment/",
+      "title": "Odoo Hosting & Deployment | Hegrix",
+      "descriptionLength": 131,
+      "h1": "Odoo Hosting & Deployment",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 237802
+    },
+    {
+      "path": "/services/odoo-implementation-services/",
+      "title": "Odoo Implementation Services | Hegrix",
+      "descriptionLength": 95,
+      "h1": "Odoo Implementation Services",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 237458
+    },
+    {
+      "path": "/services/odoo-migration-services/",
+      "title": "Odoo Migration Services | Hegrix",
+      "descriptionLength": 100,
+      "h1": "Odoo Migration Services",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 237398
+    },
+    {
+      "path": "/services/odoo-mobile-app-development/",
+      "title": "Odoo Mobile App Development | Hegrix",
+      "descriptionLength": 104,
+      "h1": "Odoo Mobile App Development",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 237480
+    },
+    {
+      "path": "/services/odoo-multi-platform-integration/",
+      "title": "Odoo Multi-Platform Integration | Hegrix",
+      "descriptionLength": 101,
+      "h1": "Odoo Multi-Platform Integration",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 237578
+    },
+    {
+      "path": "/services/odoo-payment-method-development/",
+      "title": "Odoo Payment Method Development | Hegrix",
+      "descriptionLength": 98,
+      "h1": "Odoo Payment Method Development",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 237524
+    },
+    {
+      "path": "/services/odoo-performance-optimization/",
+      "title": "Odoo Performance Optimization | Hegrix",
+      "descriptionLength": 134,
+      "h1": "Odoo Performance Optimization",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 237757
+    },
+    {
+      "path": "/services/odoo-saas-development/",
+      "title": "Odoo SaaS Development | Hegrix",
+      "descriptionLength": 103,
+      "h1": "Odoo SaaS Development",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 237372
+    },
+    {
+      "path": "/services/odoo-shipping-method-development/",
+      "title": "Odoo Shipping Method Development | Hegrix",
+      "descriptionLength": 102,
+      "h1": "Odoo Shipping Method Development",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 237559
+    },
+    {
+      "path": "/services/odoo-support-maintenance-services/",
+      "title": "Odoo Support & Maintenance Services | Hegrix",
+      "descriptionLength": 103,
+      "h1": "Odoo Support & Maintenance Services",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 237687
+    },
+    {
+      "path": "/services/odoo-theme-development-services/",
+      "title": "Odoo Theme Development Services | Hegrix",
+      "descriptionLength": 102,
+      "h1": "Odoo Theme Development Services",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 237589
+    },
+    {
+      "path": "/services/odoo-training-services/",
+      "title": "Odoo Training Services | Hegrix",
+      "descriptionLength": 131,
+      "h1": "Odoo Training Services",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 237691
+    },
+    {
+      "path": "/services/odoo-version-upgrade/",
+      "title": "Odoo Version Upgrade | Hegrix",
+      "descriptionLength": 127,
+      "h1": "Odoo Version Upgrade",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 237685
+    },
+    {
+      "path": "/services/odoo-website-development/",
+      "title": "Odoo Website Development | Hegrix",
+      "descriptionLength": 119,
+      "h1": "Odoo Website Development",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 237591
+    },
+    {
+      "path": "/services/odoo/",
+      "title": "Odoo Services | Implementation, Development & Support | Hegrix",
+      "descriptionLength": 154,
+      "h1": "\nOne Odoo partner.\n\nEvery stage of your platform.\n",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "CollectionPage",
+        "FAQPage"
+      ],
+      "htmlBytes": 267051
+    },
+    {
+      "path": "/services/paid-advertising/",
+      "title": "Paid Advertising | Hegrix",
+      "descriptionLength": 114,
+      "h1": "Paid Advertising",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 237120
+    },
+    {
+      "path": "/services/php-development/",
+      "title": "PHP Development | Hegrix",
+      "descriptionLength": 105,
+      "h1": "PHP Development",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 236928
+    },
+    {
+      "path": "/services/react-development/",
+      "title": "React Development | Hegrix",
+      "descriptionLength": 111,
+      "h1": "React Development",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 236976
+    },
+    {
+      "path": "/services/search-engine-optimization/",
+      "title": "Search Engine Optimization | Hegrix",
+      "descriptionLength": 128,
+      "h1": "Search Engine Optimization",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 237427
+    },
+    {
+      "path": "/services/seo/",
+      "title": "SEO Audits & Search Strategy | Hegrix",
+      "descriptionLength": 111,
+      "h1": "SEO Audits & Search Strategy",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 237332
+    },
+    {
+      "path": "/services/social-media-marketing/",
+      "title": "Social Media Marketing | Hegrix",
+      "descriptionLength": 99,
+      "h1": "Social Media Marketing",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 237152
+    },
+    {
+      "path": "/services/specialized-ecommerce-seo/",
+      "title": "Specialized eCommerce SEO | Hegrix",
+      "descriptionLength": 150,
+      "h1": "Specialized eCommerce SEO",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 237734
+    },
+    {
+      "path": "/services/workflow-automation/",
+      "title": "Workflow Automation | Hegrix",
+      "descriptionLength": 101,
+      "h1": "Workflow Automation",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 236954
+    },
+    {
+      "path": "/solutions/",
+      "title": "Business Software Solutions | Hegrix",
+      "descriptionLength": 144,
+      "h1": "Make your systems work as one.",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "htmlBytes": 221021
+    },
+    {
+      "path": "/solutions/ai-business-automation/",
+      "title": "AI Business Automation | Hegrix",
+      "descriptionLength": 158,
+      "h1": "AI Business Automation",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 234074
+    },
+    {
+      "path": "/solutions/b2b-commerce-platform/",
+      "title": "B2B Commerce Platform | Hegrix",
+      "descriptionLength": 100,
+      "h1": "B2B Commerce Platform",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 233328
+    },
+    {
+      "path": "/solutions/customer-portal/",
+      "title": "Customer Portal | Hegrix",
+      "descriptionLength": 87,
+      "h1": "Customer Portal",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 233088
+    },
+    {
+      "path": "/solutions/erp-integration/",
+      "title": "ERP Integration | Hegrix",
+      "descriptionLength": 86,
+      "h1": "ERP Integration",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 233097
+    },
+    {
+      "path": "/solutions/inventory-pos-system/",
+      "title": "Inventory & POS System | Hegrix",
+      "descriptionLength": 89,
+      "h1": "Inventory & POS System",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 233231
+    },
+    {
+      "path": "/solutions/multi-vendor-marketplace/",
+      "title": "Multi-Vendor Marketplace | Hegrix",
+      "descriptionLength": 88,
+      "h1": "Multi-Vendor Marketplace",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "htmlBytes": 233267
+    },
+    {
+      "path": "/terms-and-conditions/",
+      "title": "Terms and Conditions | Hegrix",
+      "descriptionLength": 118,
+      "h1": "Terms and Conditions",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "htmlBytes": 215825
+    }
+  ]
+}

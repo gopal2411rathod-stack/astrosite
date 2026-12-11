@@ -1,0 +1,598 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Icon from "../../components/Icon.astro";
+import Faq from "../../components/Faq.astro";
+import { serviceBySlug } from "../../data/navigation";
+import { odooServiceDetails, toTopics } from "../../data/odooServiceDetails";
+
+export const prerender = true;
+
+const page = serviceBySlug("odoo-consulting-services");
+const detail = odooServiceDetails[page.slug]!;
+const path = "/services/odoo-consulting-services/";
+const url = new URL(path, Astro.site!);
+const contact = "/contact-us/?service=" + encodeURIComponent(page.title);
+const schema = {
+  "@type": "Service",
+  "@id": url.href + "#service",
+  name: page.title,
+  serviceType: "Odoo ERP consulting",
+  description: detail.overview,
+  url: url.href,
+  mainEntityOfPage: { "@id": url.href + "#webpage" },
+  provider: { "@id": new URL("/#organization", url).href },
+};
+const sections = [
+  ["consulting-scope", "Services"],
+  ["fit-gap-analysis", "Fit-gap analysis"],
+  ["consulting-process", "Process"],
+  ["consulting-deliverables", "Deliverables"],
+  ["consulting-cost", "Cost and timeline"],
+  ["consulting-faq", "FAQs"],
+];
+const fitGap = [
+  [
+    "A quote becomes an order and triggers picking",
+    "Test standard fit",
+    "Demonstrate the handoff with a real order pattern, then test a partial delivery.",
+  ],
+  [
+    "Buyers need approval above an order-value threshold",
+    "Check configuration",
+    "Set up a representative approval rule and check permissions with buyer and approver roles.",
+  ],
+  [
+    "Sales and finance enter customer details separately",
+    "Redesign the process",
+    "Assign one team to own the customer record and agree how updates reach the other team.",
+  ],
+  [
+    "A separate ledger must receive invoices and credit notes",
+    "Validate an integration",
+    "Test a sample invoice, credit note and retry before estimating the connector.",
+  ],
+];
+const decisions = [
+  [
+    "Module selection and rollout order",
+    "Start with the smallest set of apps that completes a business workflow. Trace dependencies between Sales, Inventory and invoicing before phasing them across teams.",
+  ],
+  [
+    "Community, Enterprise and hosting",
+    "Compare required features and operating responsibilities. Odoo Online supports standard apps and supported configuration. Evaluate Odoo.sh or self-hosting for custom server addons.",
+  ],
+  [
+    "Integration and financial controls",
+    "Check the target plan and API availability. Agree which system owns each shared record and how totals, exceptions and failed updates will be reconciled.",
+  ],
+];
+const deliverables = [
+  [
+    "Fit-gap matrix",
+    "Requirements, standard fit, gaps, a proposed treatment and an acceptance scenario for each critical workflow.",
+  ],
+  [
+    "Decision log and risk register",
+    "Open questions, assumptions, decision owners and validation steps for licensing, hosting, data and integration choices.",
+  ],
+  [
+    "Phased rollout roadmap",
+    "Pilot scope, app dependencies, migration boundaries, approval checkpoints and the proposed sequence for later phases.",
+  ],
+];
+const scenarios = [
+  [
+    "Manufacturing",
+    "Test if purchasing, inventory and production can share a workable bill of materials and stock process. Review component shortages, substitutions and scrap before scoping a plant-wide rollout.",
+    "/industries/manufacturing/",
+  ],
+  [
+    "Retail and eCommerce",
+    "Decide which system owns stock, product data and orders. Compare how store, online and warehouse teams handle fulfillment, returns and refunds.",
+    "/services/odoo-ecommerce-development/",
+  ],
+  [
+    "Wholesale and distribution",
+    "Validate customer-specific pricing, replenishment rules and delivery exceptions before extending the rollout across warehouses.",
+    "/industries/logistics/",
+  ],
+  [
+    "Professional services",
+    "Map the handoff from opportunity to project delivery and invoicing. Compare how fixed-fee milestones and time-based billing should be approved and reported.",
+    "/services/odoo-erp-development/",
+  ],
+];
+---
+
+<Layout
+  title={detail.title + " | Hegrix"}
+  description={detail.description}
+  path={path}
+  schema={schema}
+  breadcrumbParent={{ name: "Odoo Services", path: "/services/odoo/" }}
+  breadcrumbLabel={page.title}
+>
+  <section class="page-hero">
+    <div class="container detail-hero-grid">
+      <div>
+        <h1>Odoo Consulting Services</h1>
+        <p class="lead">
+          Test Odoo against your workflows before you commit to a rollout.
+        </p>
+        <p class="section-copy">{detail.overview}</p>
+        <div class="hero-actions">
+          <a class="button" href={contact} data-event="consultation_click">
+            Request an Odoo consultation <Icon size={17} />
+          </a>
+          <a class="button button-ghost" href="#fit-gap-analysis">
+            See a fit-gap example
+          </a>
+        </div>
+      </div>
+      <img
+        class="hero-image"
+        src="/images/odoo-development-hero-640.webp"
+        width="640"
+        height="640"
+        fetchpriority="high"
+        alt="Team reviewing Odoo screens and a workflow diagram on office monitors"
+      />
+    </div>
+  </section>
+
+  <nav class="section-links" aria-label="On this page">
+    <ul class="container" role="list">
+      {sections.map(([id, label]) => (
+        <li>
+          <a href={"#" + id}>{label}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <section class="section">
+    <div class="container split-section">
+      <div>
+        <h2>What is Odoo ERP consulting?</h2>
+        <p class="section-copy">
+          Odoo ERP consulting helps a business assess whether Odoo fits its
+          needs, decide what to configure or extend and plan the order of work.
+          The assessment covers workflows, module selection, data readiness and
+          dependencies that could affect a rollout or improvement project.
+        </p>
+      </div>
+      <div>
+        <h2>When should you bring in an Odoo consultant?</h2>
+        <p class="section-copy">
+          Consulting is useful when you are choosing an ERP, replacing
+          disconnected systems or deciding how to improve an existing Odoo
+          setup. Start with a specific decision, such as whether the first
+          release can support fulfillment while finance keeps the existing
+          ledger.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section soft-section" id="consulting-scope">
+    <div class="container">
+      <div class="section-heading">
+        <h2>What do Hegrix’s Odoo consulting services cover?</h2>
+        <p>
+          We scope the assessment around the questions your business needs to
+          answer. An engagement can focus on a single workflow or cover several
+          teams, sites and systems.
+        </p>
+      </div>
+      <div class="card-grid">
+        {detail.scope.map(([title, text]) => (
+          <article class="feature-card">
+            <span class="icon-box">
+              <Icon name="check" size={20} />
+            </span>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="fit-gap-analysis">
+    <div class="container">
+      <div class="section-heading">
+        <h2>How does an Odoo fit-gap analysis work?</h2>
+        <p>
+          A fit-gap analysis compares your requirements with Odoo’s behavior in
+          the proposed environment. For each requirement, document the
+          recommended approach and how the business will confirm it works.
+        </p>
+      </div>
+      <div
+        class="table-scroll"
+        role="region"
+        tabindex="0"
+        aria-label="Example Odoo fit-gap matrix"
+      >
+        <table>
+          <caption>Example fit-gap matrix for a distributor</caption>
+          <thead>
+            <tr>
+              <th scope="col">Requirement</th>
+              <th scope="col">Approach to evaluate</th>
+              <th scope="col">Validation step</th>
+            </tr>
+          </thead>
+          <tbody>
+            {fitGap.map(([requirement, approach, test]) => (
+              <tr>
+                <th scope="row">{requirement}</th>
+                <td>{approach}</td>
+                <td>{test}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="section-copy">
+        For requirements that need new logic or interfaces, review{" "}
+        <a href="/services/odoo-customization-services/">
+          Odoo customization options
+        </a>{" "}
+        and{" "}
+        <a href="/services/odoo-multi-platform-integration/">
+          Odoo integration planning
+        </a>{" "}
+        before committing to a build.
+      </p>
+    </div>
+  </section>
+
+  <section class="section soft-section" id="consulting-process">
+    <div class="container split-section">
+      <div>
+        <h2>How does the Odoo consulting process work?</h2>
+        <p class="section-copy">
+          We agree on the decisions the project needs to make, trace business
+          workflows and test the most consequential assumptions. We then use
+          what we learn to recommend a pilot, a sequence of improvements or
+          further validation.
+        </p>
+        <aside class="feature-card pilot">
+          <h3>Example assessment for a distributor</h3>
+          <p>{detail.example}</p>
+        </aside>
+      </div>
+      <ol class="timeline" role="list">
+        {detail.delivery.map(([title, text], index) => (
+          <li>
+            <span class="step" aria-hidden="true">
+              {index + 1}
+            </span>
+            <div>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="architecture-decisions">
+    <div class="container">
+      <div class="section-heading">
+        <h2>Which decisions should you make before an Odoo rollout?</h2>
+        <p>
+          Confirm which apps the first release needs, where they will run and
+          what data must move between systems. Test any assumption that could
+          change licensing, hosting or migration costs.
+        </p>
+      </div>
+      <div class="card-grid">
+        {decisions.map(([title, text]) => (
+          <article class="feature-card">
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </article>
+        ))}
+      </div>
+      <p class="section-copy">
+        Use the official{" "}
+        <a href="https://www.odoo.com/page/editions">Odoo edition comparison</a>
+        ,<a href="https://www.odoo.com/pricing">subscription details</a> and
+        <a href="https://www.odoo.com/documentation/19.0/administration/install/online.html">
+          Odoo Online documentation
+        </a>{" "}
+        to verify plan and hosting assumptions. Explore{" "}
+        <a href="/services/odoo-hosting-deployment/">
+          hosting and deployment planning
+        </a>{" "}
+        or{" "}
+        <a href="/services/odoo-migration-services/">data migration planning</a>{" "}
+        for the next step.
+      </p>
+    </div>
+  </section>
+
+  <section class="section soft-section" id="consulting-deliverables">
+    <div class="container">
+      <div class="section-heading">
+        <h2>What do you get from an Odoo consulting engagement?</h2>
+        <p>
+          Agree on the handover before discovery. These outputs give business
+          and technical teams a basis for estimating and approving the next
+          phase.
+        </p>
+      </div>
+      <div class="card-grid">
+        {deliverables.map(([title, text]) => (
+          <article class="feature-card">
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </article>
+        ))}
+      </div>
+      <p class="section-copy">
+        Consulting produces the assessment and plan.{" "}
+        <a href="/services/odoo-implementation-services/">
+          Odoo implementation services
+        </a>{" "}
+        cover the agreed setup, migration, testing, training and launch.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="consulting-scenarios">
+    <div class="container">
+      <div class="section-heading">
+        <h2>Odoo consulting scenarios by industry</h2>
+        <p>
+          Use a workflow with meaningful exceptions to evaluate ERP fit. These
+          examples show what different teams can test during discovery.
+        </p>
+      </div>
+      <div class="scenario-grid">
+        {scenarios.map(([title, text, href]) => (
+          <a class="feature-card" href={href}>
+            <h3>{title}</h3>
+            <p>{text}</p>
+            <span class="text-link">
+              Explore {title.toLowerCase()} workflows <Icon size={16} />
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section soft-section" id="consulting-cost">
+    <div class="container">
+      <div class="section-heading">
+        <h2>How much does Odoo consulting cost, and how long does it take?</h2>
+        <p>
+          Fees and timing depend on the number of workflows, stakeholders and
+          systems involved, as well as the depth of validation required. Agree
+          on the decisions and deliverables first so proposals can be compared
+          on the same scope.
+        </p>
+      </div>
+      <div class="scenario-grid">
+        <article class="feature-card">
+          <h3>Focused advisory</h3>
+          <p>
+            Choose a specific question, such as whether Sales and Inventory can
+            support a pilot. Bring sample transactions and the people who can
+            confirm the workflow.
+          </p>
+        </article>
+        <article class="feature-card">
+          <h3>Broader ERP assessment</h3>
+          <p>
+            Allow for cross-team workshops, sample data review and technical
+            validation when multiple sites or integrations are involved. Budget
+            separately for the assessment, rollout, software and hosting.
+          </p>
+        </article>
+      </div>
+      <div class="hero-actions">
+        <a class="button" href={contact} data-event="consultation_click">
+          Scope your Odoo assessment <Icon size={17} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split-section">
+      <div>
+        <h2>Why choose Hegrix Technologies for Odoo consulting?</h2>
+        <p class="section-copy">
+          We ground the recommendation in representative transactions and
+          document how your team can verify it. Use the findings to compare
+          options and approve a realistic first release.
+        </p>
+      </div>
+      <ul class="list-rows">
+        <li>
+          <Icon name="check" size={18} />
+          <span>
+            <strong>Test the exceptions.</strong> Review scenarios such as
+            partial receipts, credit notes or failed syncs that can change the
+            recommended scope.
+          </span>
+        </li>
+        <li>
+          <Icon name="check" size={18} />
+          <span>
+            <strong>Make tradeoffs explicit.</strong> Compare process changes,
+            configuration and custom development by effort, maintenance and
+            impact on users.
+          </span>
+        </li>
+        <li>
+          <Icon name="check" size={18} />
+          <span>
+            <strong>Agree on owners and evidence.</strong> Give each decision an
+            owner, a validation step and criteria for moving forward.
+          </span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <Faq
+    items={toTopics(detail.faq)}
+    title="Odoo consulting FAQs"
+    id="consulting-faq"
+  />
+
+  <section class="section final-cta">
+    <div class="container cta-inner">
+      <div>
+        <h2>Bring the Odoo decision you need to make</h2>
+        <p>
+          Tell us which workflow is causing problems, what systems it touches
+          and what your team needs to decide. We’ll discuss the right scope for
+          discovery.
+        </p>
+      </div>
+      <a
+        class="button button-white"
+        href={contact}
+        data-event="consultation_click"
+      >
+        Talk to an Odoo consultant <Icon size={17} />
+      </a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .section-copy {
+    margin-top: 1rem;
+  }
+
+  .section-copy a,
+  .section-links a {
+    color: var(--brand-dark);
+    font-weight: 650;
+  }
+
+  .section-copy a {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  .hero-image {
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: var(--radius);
+    box-shadow: 0 18px 50px #081d3024;
+  }
+
+  .section-links {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .section-links ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.3rem;
+    list-style: none;
+    margin-block: 0;
+    padding: 0.7rem 0;
+  }
+
+  .section-links a {
+    display: inline-block;
+    padding-block: 0.35rem;
+  }
+  .section-links a:hover,
+  .section-links a:focus-visible {
+    text-decoration: underline;
+  }
+  .pilot {
+    margin-top: 1.5rem;
+  }
+
+  .timeline {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .timeline li {
+    display: grid;
+    grid-template-columns: 2.25rem 1fr;
+    gap: 1rem;
+    position: relative;
+    padding-bottom: 1.5rem;
+  }
+
+  .timeline li:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 1.1rem;
+    top: 2.25rem;
+    bottom: 0;
+    border-left: 2px solid var(--line);
+  }
+
+  .step {
+    display: grid;
+    place-items: center;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--blue-100);
+    color: var(--brand-dark);
+    font-weight: 700;
+  }
+
+  .timeline p {
+    margin-top: 0.4rem;
+  }
+
+  .table-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  table {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: collapse;
+    text-align: left;
+  }
+  caption {
+    padding: 1rem;
+    text-align: left;
+    font-weight: 650;
+  }
+  th,
+  td {
+    padding: 0.9rem 1rem;
+    vertical-align: top;
+    border-top: 1px solid var(--line);
+  }
+  thead {
+    background: var(--soft);
+  }
+
+  .scenario-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  @media (max-width: 640px) {
+    .hero-image {
+      max-height: 320px;
+    }
+    .scenario-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

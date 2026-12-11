@@ -1,5 +1,5 @@
 {
-  "name": "n",
+  "name": "hegrix",
   "type": "module",
   "version": "0.0.1",
   "engines": {
@@ -10,10 +10,27 @@
     "build": "astro build --config astro.build.config.mjs",
     "preview": "astro preview",
     "astro": "astro",
-    "start": "astro preview --host 127.0.0.1"
+    "start": "astro preview --host 127.0.0.1",
+    "check": "astro check",
+    "test": "node --test tests/*.test.mjs",
+    "test:routes": "node scripts/verify-routes.mjs",
+    "test:build": "node scripts/verify-build.mjs",
+    "test:services": "node scripts/verify-service-coverage.mjs"
   },
   "dependencies": {
-    "@astrojs/vercel": "^11.0.2",
-    "astro": "^7.0.3"
+    "@astrojs/vercel": "^11.0.18",
+    "astro": "^7.4.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "parse5": "^8.0.0",
+    "prettier": "^3.9.10",
+    "prettier-plugin-astro": "^1.1.2",
+    "typescript": "^6.0.3"
+  },
+  "overrides": {
+    "@vercel/routing-utils": {
+      "path-to-regexp": "^6.3.0"
+    }
   }
 }

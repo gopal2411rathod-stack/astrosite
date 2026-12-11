@@ -1,44 +1,44 @@
 import { industryPages, servicePages, solutionPages } from "../data/catalog";
 import { blogPosts } from "../data/blog";
-
+import { retail360Base, retailPageHref, retailPages } from "../data/retail360";
+export const prerender = true;
 const pages = [
   "/",
   "/about-us/",
   "/services/",
-  ...servicePages.map((page) => `/services/${page.slug}/`),
+  "/services/odoo/",
+  ...servicePages.map((p) => "/services/" + p.slug + "/"),
   "/solutions/",
-  ...solutionPages.map((page) => `/solutions/${page.slug}/`),
+  ...solutionPages
+    .filter(
+      (p) =>
+        !["hegrix-retail360", "real-estate-software-solutions"].includes(
+          p.slug,
+        ),
+    )
+    .map((p) => "/solutions/" + p.slug + "/"),
+  retail360Base,
+  ...retailPages.map(({ slug }) => retailPageHref(slug)),
+  "/real-estate-software-solutions/",
   "/industries/",
-  ...industryPages.map((page) => `/industries/${page.slug}/`),
+  ...industryPages.map((p) => "/industries/" + p.slug + "/"),
   "/portfolio/",
   "/case-studies/",
   "/blog/",
-  ...blogPosts.map((post) => `/blog/${post.slug}/`),
+  ...blogPosts.map((p) => "/blog/" + p.slug + "/"),
   "/careers/",
   "/contact-us/",
   "/faq/",
   "/privacy-policy/",
   "/terms-and-conditions/",
 ];
-
-export async function GET() {
-  const site = "https://hegrix.com";
-  const body = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${pages
-  .map(
-    (page) => `  <url>
-    <loc>${site}${page}</loc>
-    <changefreq>${page === "/" ? "weekly" : "monthly"}</changefreq>
-    <priority>${page === "/" ? "1.0" : "0.8"}</priority>
-  </url>`
-  )
-  .join("\n")}
-</urlset>`;
-
-  return new Response(body, {
-    headers: {
-      "Content-Type": "application/xml",
-    },
-  });
+export function GET() {
+  return new Response(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+      [...new Set(pages)]
+        .map((p) => "  <url><loc>https://hegrix.com" + p + "</loc></url>")
+        .join("\n") +
+      "\n</urlset>",
+    { headers: { "Content-Type": "application/xml; charset=utf-8" } },
+  );
 }

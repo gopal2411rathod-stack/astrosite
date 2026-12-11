@@ -1,0 +1,8 @@
+---
+import DetailPage from "../../components/DetailPage.astro";
+import { servicePages } from "../../data/catalog";
+export const prerender = true;
+const page = servicePages.find((p) => p.slug === "seo")!;
+---
+
+<DetailPage page={page} kind="services" />

@@ -1,18 +1,37 @@
 ---
+export const prerender = true;
 import SeoPage from "../components/SeoPage.astro";
 
 const sections = [
   {
     eyebrow: "Careers",
     title: "Build meaningful software with a focused team.",
-    text: "Hegrix looks for people who care about craft, communication and software that genuinely helps users.",
+    text: "These are areas of interest, not confirmed job vacancies. Email info@hegrix.com with your experience and a link to your work to ask about relevant opportunities.",
     cards: [
-      { title: "Product Designer", text: "Shape user journeys, interfaces and design systems for business-critical platforms." },
-      { title: "Frontend Engineer", text: "Build fast, accessible and responsive experiences with modern frontend tools." },
-      { title: "Backend Engineer", text: "Create secure APIs, integrations, data models and automation workflows." },
-      { title: "SEO Strategist", text: "Improve technical SEO, content architecture and conversion journeys for clients." },
-      { title: "Project Lead", text: "Keep discovery, delivery, quality and communication moving with clarity." },
-      { title: "QA Engineer", text: "Protect product quality through testing, accessibility checks and release discipline." },
+      {
+        title: "Product Designer",
+        text: "Shape user journeys, interfaces and design systems for business-critical platforms.",
+      },
+      {
+        title: "Frontend Engineer",
+        text: "Build fast, accessible and responsive experiences with modern frontend tools.",
+      },
+      {
+        title: "Backend Engineer",
+        text: "Create secure APIs, integrations, data models and automation workflows.",
+      },
+      {
+        title: "SEO Strategist",
+        text: "Improve technical SEO, content architecture and conversion journeys for clients.",
+      },
+      {
+        title: "Project Lead",
+        text: "Keep discovery, delivery, quality and communication moving with clarity.",
+      },
+      {
+        title: "QA Engineer",
+        text: "Protect product quality through testing, accessibility checks and release discipline.",
+      },
     ],
   },
   {
@@ -30,6 +49,6 @@ const sections = [
   path="/careers/"
   eyebrow="Careers"
   h1="Build meaningful software with Hegrix."
-  intro="Join a team focused on thoughtful design, clean engineering and practical digital transformation."
+  intro="Interested in working with Hegrix? Introduce yourself and describe the kind of work you do. Contact us to ask about current opportunities."
   sections={sections}
 />

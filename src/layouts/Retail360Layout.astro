@@ -1,0 +1,94 @@
+---
+import Layout from "./Layout.astro";
+import Icon from "../components/Icon.astro";
+import {
+  retail360Base,
+  retailDemoHref,
+  retailPageHref,
+  retailPages,
+} from "../data/retail360";
+import "../styles/retail360.css";
+
+interface Props {
+  title: string;
+  description: string;
+  pageLabel?: string;
+}
+const { title, description, pageLabel } = Astro.props;
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => (href === path ? "page" : undefined);
+---
+
+<Layout
+  title={title}
+  description={description}
+  path={path}
+  breadcrumbLabel={pageLabel ?? "Retail360"}
+  hideBreadcrumb
+>
+  <header slot="header" class="r-header">
+    <div class="r-wrap r-header-inner">
+      <a
+        class="r-brand"
+        href={retail360Base}
+        aria-label="Retail360 home"
+        aria-current={isCurrent(retail360Base)}
+      >
+        <span class="r-mark">
+          <Icon name="layers" size={21} />
+        </span>
+        Retail<span>360</span>
+      </a>
+      <nav class="r-nav" aria-label="Product navigation">
+        {retailPages.map(({ label, slug }) => (
+          <a
+            href={retailPageHref(slug)}
+            aria-current={isCurrent(retailPageHref(slug))}
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
+      <a
+        class="r-button r-header-cta"
+        href={retailDemoHref}
+        data-event="demo_click"
+      >
+        Book a Demo <Icon size={16} />
+      </a>
+      <details class="r-mobile-nav">
+        <summary aria-label="Product menu">
+          <Icon name="menu" size={22} />
+        </summary>
+        <nav aria-label="Mobile product navigation">
+          {retailPages.map(({ label, slug }) => (
+            <a
+              href={retailPageHref(slug)}
+              aria-current={isCurrent(retailPageHref(slug))}
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+      </details>
+    </div>
+  </header>
+  <div class="retail360">
+    <slot />
+  </div>
+</Layout>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>(".r-mobile-nav");
+  menu?.querySelectorAll("a").forEach((link) =>
+    link.addEventListener("click", () => {
+      menu.open = false;
+    }),
+  );
+  document.addEventListener("keydown", (event) => {
+    if (menu?.open && event.key === "Escape") {
+      menu.open = false;
+      menu.querySelector("summary")?.focus();
+    }
+  });
+</script>

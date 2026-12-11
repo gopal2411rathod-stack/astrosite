@@ -1,0 +1,79 @@
+---
+import Icon from "../Icon.astro";
+const integrations = [
+  ["globe", "eCommerce", "Catalogs, variants, orders and stock"],
+  ["finance", "Payments", "Transactions, refunds and settlement"],
+  ["chart", "Accounting", "Invoices, journals and reconciliation"],
+  ["truck", "Shipping", "Fulfillment, tracking and delivery events"],
+  ["scan", "Store hardware", "Scanners, receipt printers, drawers and scales"],
+  [
+    "cart",
+    "Marketplaces",
+    "Listings and orders where a connector is confirmed",
+  ],
+];
+const security = [
+  [
+    "lock",
+    "Access & audit",
+    "Review user roles, store-level access, audit trails and multi-factor authentication for your deployment.",
+  ],
+  [
+    "cloud",
+    "Hosting & recovery",
+    "Confirm hosting location, data residency, encryption and backup and recovery arrangements.",
+  ],
+  [
+    "chat",
+    "Operations & support",
+    "Discuss monitoring, incident response, support coverage and service-level commitments.",
+  ],
+];
+---
+
+<section id="integrations" class="r-section r-wrap">
+  <div class="r-heading">
+    <p class="r-kicker">Integrations</p>
+    <h2>Connect the systems you rely on.</h2>
+    <p>
+      Bring your current tools to discovery. For each proposed connection,
+      Hegrix can review data direction, supported records, sync frequency,
+      retries and known limitations.
+    </p>
+  </div>
+  <div class="r-integration-grid">
+    {integrations.map(([icon, title, copy]) => (
+      <article>
+        <span class="r-icon">
+          <Icon name={icon} size={21} />
+        </span>
+        <h3>{title}</h3>
+        <p>{copy}</p>
+      </article>
+    ))}
+  </div>
+</section>
+
+<section class="r-section r-dark">
+  <div class="r-wrap">
+    <div class="r-heading">
+      <p class="r-kicker">Security & reliability</p>
+      <h2>Confirm the controls your deployment needs.</h2>
+      <p>
+        Use discovery to review the controls and service commitments that apply
+        to your proposed setup.
+      </p>
+    </div>
+    <div class="r-security-grid">
+      {security.map(([icon, title, copy]) => (
+        <article>
+          <span class="r-icon">
+            <Icon name={icon} size={22} />
+          </span>
+          <h3>{title}</h3>
+          <p>{copy}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

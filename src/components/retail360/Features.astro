@@ -1,0 +1,33 @@
+---
+import Icon from "../Icon.astro";
+import { modules } from "../../data/retail360";
+---
+
+<section id="features" class="r-section r-wrap">
+  <div class="r-heading">
+    <p class="r-kicker">Core modules</p>
+    <h2>From checkout to the back office.</h2>
+    <p>
+      Explore the workflows you can scope for your Retail360 implementation.
+    </p>
+  </div>
+  <div class="r-card-grid">
+    {modules.map(({ icon, name, description, items }) => (
+      <article class="r-card">
+        <span class="r-icon">
+          <Icon name={icon} size={22} />
+        </span>
+        <h3>{name}</h3>
+        <p>{description}</p>
+        <ul>
+          {items.map((item) => (
+            <li>
+              <Icon name="check" size={15} />
+              {item}
+            </li>
+          ))}
+        </ul>
+      </article>
+    ))}
+  </div>
+</section>

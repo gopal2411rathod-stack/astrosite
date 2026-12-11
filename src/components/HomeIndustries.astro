@@ -1,0 +1,307 @@
+---
+import Icon from "./Icon.astro";
+import { industries } from "../data/home";
+---
+
+<section
+  class="home-section industries-carousel"
+  id="home-industries"
+  aria-labelledby="home-industries-title"
+>
+  <div class="container industries-heading">
+    <h2 id="home-industries-title">Solutions Built Around Your Industry.</h2>
+    <div class="industries-intro">
+      <p>Explore software built around the day-to-day work of your industry.</p>
+      <a class="text-link" href="/industries/">
+        All industries <Icon size={17} />
+      </a>
+    </div>
+    <div class="industries-controls" hidden>
+      <button
+        type="button"
+        aria-label="Previous industry"
+        aria-controls="industry-track"
+        aria-disabled="true"
+        data-direction="-1"
+      >
+        <Icon size={19} />
+      </button>
+      <button
+        type="button"
+        aria-label="Next industry"
+        aria-controls="industry-track"
+        aria-disabled="false"
+        data-direction="1"
+      >
+        <Icon size={19} />
+      </button>
+    </div>
+  </div>
+
+  <ul
+    class="industry-track"
+    id="industry-track"
+    role="list"
+    tabindex="0"
+    aria-label="Featured industries"
+  >
+    {industries.map(([title, text, slug]) => (
+      <li>
+        <a
+          class="industry-card"
+          href={`/industries/${slug}/`}
+          data-event="industry_card_click"
+        >
+          <img
+            src={`/images/industries/${slug}.webp`}
+            width="400"
+            height="540"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="industry-caption">
+            <h3>{title}</h3>
+            <p>{text}</p>
+            <span class="industry-arrow">
+              <Icon size={16} />
+            </span>
+          </div>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<script>
+  const track = document.querySelector<HTMLElement>(".industry-track");
+  const controls = document.querySelector<HTMLElement>(".industries-controls");
+
+  if (track && controls) {
+    const buttons = controls.querySelectorAll("button");
+    const cards = track.querySelectorAll("li");
+
+    const updateControls = () => {
+      const end = track.scrollWidth - track.clientWidth;
+      controls.hidden = end < 2;
+      buttons[0].setAttribute("aria-disabled", String(track.scrollLeft < 2));
+      buttons[1].setAttribute(
+        "aria-disabled",
+        String(track.scrollLeft >= end - 2),
+      );
+    };
+
+    const step = (direction: number) => {
+      track.scrollBy({
+        left: direction * (cards[1].offsetLeft - cards[0].offsetLeft),
+      });
+    };
+
+    buttons.forEach((button) =>
+      button.addEventListener("click", () => {
+        if (button.getAttribute("aria-disabled") === "false") {
+          step(Number(button.dataset.direction));
+        }
+      }),
+    );
+
+    track.addEventListener("keydown", (event) => {
+      if (
+        event.target !== track ||
+        !["ArrowLeft", "ArrowRight"].includes(event.key)
+      )
+        return;
+      event.preventDefault();
+      step(event.key === "ArrowLeft" ? -1 : 1);
+    });
+    track.addEventListener("scroll", updateControls, { passive: true });
+    window.addEventListener("resize", updateControls);
+    updateControls();
+  }
+</script>
+
+<style>
+  .industries-carousel {
+    background: var(--paper);
+  }
+
+  .industries-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.8fr) auto;
+    align-items: end;
+    gap: 18px clamp(18px, 4vw, 56px);
+    margin-bottom: clamp(24px, 3.4vw, 43px);
+  }
+
+  .industries-intro p {
+    max-width: 36ch;
+    margin-bottom: 9px;
+  }
+
+  .industries-controls {
+    display: flex;
+    gap: 8px;
+  }
+
+  .industries-controls button,
+  .industry-arrow {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--paper);
+    color: var(--brand-dark);
+  }
+
+  .industries-controls button:first-child :global(svg) {
+    transform: rotate(180deg);
+  }
+
+  .industries-controls button[aria-disabled="true"] {
+    color: var(--muted);
+    opacity: 0.58;
+    cursor: default;
+  }
+
+  .industries-controls button[aria-disabled="false"]:hover {
+    border-color: var(--brand);
+    background: var(--blue-100);
+  }
+
+  .industry-track {
+    --industry-gutter: max(32px, calc((100% - var(--container)) / 2));
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: clamp(226px, 19.3vw, 288px);
+    gap: clamp(12px, 1.4vw, 20px);
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    padding: 0 var(--industry-gutter) 12px;
+    margin: 0;
+    list-style: none;
+    scroll-padding-inline: var(--industry-gutter);
+    scroll-snap-type: x mandatory;
+    scrollbar-color: var(--line) transparent;
+    scrollbar-width: thin;
+  }
+
+  .industry-track:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: -2px;
+  }
+
+  .industries-carousel:has(.industries-controls:not([hidden])) .industry-track {
+    scrollbar-width: none;
+  }
+
+  .industry-track > li {
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  .industry-card {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: end;
+    min-height: clamp(306px, 26vw, 386px);
+    height: 100%;
+    overflow: hidden;
+    border-radius: 15px;
+    background: var(--navy);
+    color: var(--paper);
+  }
+
+  .industry-card img,
+  .industry-card::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .industry-card img {
+    object-fit: cover;
+  }
+
+  .industry-card::after {
+    content: "";
+    background: linear-gradient(
+      to bottom,
+      transparent 30%,
+      color-mix(in srgb, var(--navy) 82%, transparent) 68%,
+      var(--navy) 100%
+    );
+  }
+
+  .industry-card:hover,
+  .industry-card:focus-visible {
+    color: var(--paper);
+  }
+
+  .industry-card:focus-visible {
+    outline: 3px solid var(--blue-100);
+    outline-offset: -5px;
+  }
+
+  .industry-caption {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    width: 100%;
+    gap: 6px 10px;
+    padding: 22px 17px;
+  }
+
+  .industry-caption h3 {
+    grid-column: 1 / -1;
+    font-size: 1.13rem;
+  }
+
+  .industry-caption p {
+    color: var(--paper);
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+
+  .industry-arrow {
+    width: 30px;
+    height: 30px;
+    border: 0;
+    background: color-mix(in srgb, var(--paper) 15%, transparent);
+    color: var(--paper);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .industry-track {
+      scroll-behavior: smooth;
+    }
+
+    .industry-card img {
+      transition: transform 0.35s ease;
+    }
+
+    .industry-card:hover img {
+      transform: scale(1.05);
+    }
+  }
+
+  @media (max-width: 700px) {
+    .industries-heading {
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 12px;
+    }
+
+    .industries-heading h2 {
+      grid-column: 1 / -1;
+    }
+
+    .industry-track {
+      --industry-gutter: 20px;
+      grid-auto-columns: min(74vw, 280px);
+    }
+  }
+</style>

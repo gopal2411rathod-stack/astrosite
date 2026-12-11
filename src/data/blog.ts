@@ -27,12 +27,14 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "plan-scalable-b2b-commerce-platform",
     title: "How to Plan a Scalable B2B Commerce Platform",
-    excerpt: "A practical guide to pricing, catalogs, approvals, integrations and customer experience before development starts.",
+    excerpt:
+      "A practical guide to pricing, catalogs, approvals, integrations and customer experience before development starts.",
     category: "Commerce",
     date: "2026-07-10",
     readTime: "6 min read",
-    author: "Hegrix Strategy Team",
-    keywords: "B2B commerce platform, scalable ecommerce, B2B portal development",
+    author: "Hegrix",
+    keywords:
+      "B2B commerce platform, scalable ecommerce, B2B portal development",
     heroLabel: "B2B",
     sections: [
       {
@@ -44,8 +46,16 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: "Plan the core platform modules",
-        paragraphs: ["The platform should be structured around the workflows that create revenue and reduce manual work."],
-        points: ["Account-based pricing and customer groups", "Product catalog, variants and availability", "Quote request and approval workflows", "ERP, inventory, payment and shipping integrations", "Order tracking, invoices and customer dashboards"],
+        paragraphs: [
+          "The platform should be structured around the workflows that create revenue and reduce manual work.",
+        ],
+        points: [
+          "Account-based pricing and customer groups",
+          "Product catalog, variants and availability",
+          "Quote request and approval workflows",
+          "ERP, inventory, payment and shipping integrations",
+          "Order tracking, invoices and customer dashboards",
+        ],
       },
       {
         heading: "Build for scale from the first release",
@@ -59,18 +69,15 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "erp-integration-mistakes-growing-teams",
     title: "ERP Integration Mistakes That Slow Growing Teams",
-    excerpt: "Most ERP integration failures aren't caused by bad code — they're caused by unclear ownership, poor process design, and skipped fundamentals. Here's what to avoid and how to get it right.",
+    excerpt:
+      "Avoid common ERP integration mistakes: unclear data ownership, weak process mapping and skipped validation. A practical guide to planning a more reliable rollout.",
     category: "ERP Strategy",
     date: "2026-07-08",
     readTime: "7 min read",
-    author: "Hegrix Engineering Team",
-    keywords: "ERP integration mistakes, ERP implementation, business system integration, Odoo ERP, ERP data synchronization, ERP rollout strategy",
+    author: "Hegrix",
+    keywords:
+      "ERP integration mistakes, ERP implementation, business system integration, Odoo ERP, ERP data synchronization, ERP rollout strategy",
     heroLabel: "ERP",
-    stats: [
-      { value: "70%", label: "of ERP projects exceed budget due to integration issues" },
-      { value: "3x", label: "longer deployment when data ownership is unclear upfront" },
-      { value: "60%", label: "of teams report adoption failure within 6 months of go-live" },
-    ],
     toc: [
       { anchor: "s1", label: "Why ERP integrations fail" },
       { anchor: "s2", label: "Mistake #1: No data ownership map" },
@@ -132,7 +139,8 @@ export const blogPosts: BlogPost[] = [
       },
       {
         id: "s4",
-        heading: "Mistake #3: Ignoring exception handling and failed sync recovery",
+        heading:
+          "Mistake #3: Ignoring exception handling and failed sync recovery",
         icon: "🔥",
         paragraphs: [
           "Every integration will fail at some point. A network timeout, a malformed payload, a database constraint violation, a third-party API rate limit — these are not edge cases, they are scheduled events. The question is not whether your integration will encounter errors, but what happens when it does.",
@@ -212,7 +220,7 @@ export const blogPosts: BlogPost[] = [
         ],
         callout: {
           type: "cta",
-          text: "Hegrix has helped 200+ businesses plan and build ERP integrations that work reliably at scale. If you're starting an ERP project or dealing with an existing integration that's causing operational pain, we'd be glad to help you audit the design and identify a clear path forward.",
+          text: "If you are starting an ERP project or dealing with an integration that causes operational friction, Hegrix can review the workflow, data ownership and recovery design to help define a practical next step.",
         },
       },
     ],
@@ -221,11 +229,12 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "where-ai-automation-creates-business-value",
     title: "Where AI Automation Creates Business Value",
-    excerpt: "Identify practical AI use cases across support, finance, operations, sales and internal knowledge workflows.",
+    excerpt:
+      "Identify practical AI use cases across support, finance, operations, sales and internal knowledge workflows.",
     category: "AI Automation",
     date: "2026-07-05",
     readTime: "6 min read",
-    author: "Hegrix Automation Team",
+    author: "Hegrix",
     keywords: "AI automation, business automation, AI workflow automation",
     heroLabel: "AI",
     sections: [
@@ -238,8 +247,16 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: "High-value AI automation areas",
-        paragraphs: ["Look for workflows where speed, accuracy and structured output matter."],
-        points: ["Customer support classification and draft replies", "Invoice and document data extraction", "Internal knowledge search assistants", "Lead scoring and sales follow-up suggestions", "Operations alerts and workflow routing"],
+        paragraphs: [
+          "Look for workflows where speed, accuracy and structured output matter.",
+        ],
+        points: [
+          "Customer support classification and draft replies",
+          "Invoice and document data extraction",
+          "Internal knowledge search assistants",
+          "Lead scoring and sales follow-up suggestions",
+          "Operations alerts and workflow routing",
+        ],
       },
       {
         heading: "Measure the business outcome",
@@ -252,11 +269,12 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "core-web-vitals-for-b2b-websites",
     title: "Core Web Vitals for B2B Websites",
-    excerpt: "Understand how speed, stability and interaction quality affect search performance, user trust and lead conversion.",
+    excerpt:
+      "Understand how speed, stability and interaction quality affect search performance, user trust and lead conversion.",
     category: "SEO",
     date: "2026-07-02",
     readTime: "4 min read",
-    author: "Hegrix Web Team",
+    author: "Hegrix",
     keywords: "Core Web Vitals, B2B website performance, technical SEO",
     heroLabel: "SEO",
     sections: [
@@ -270,7 +288,13 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "What to improve first",
         paragraphs: ["The most common improvements are simple but important."],
-        points: ["Optimize images and critical assets", "Reduce unused JavaScript", "Reserve space for media and embeds", "Improve server response time", "Test important pages on mobile devices"],
+        points: [
+          "Optimize images and critical assets",
+          "Reduce unused JavaScript",
+          "Reserve space for media and embeds",
+          "Improve server response time",
+          "Test important pages on mobile devices",
+        ],
       },
       {
         heading: "Connect performance with conversion",
@@ -283,12 +307,14 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "marketplace-features-buyers-expect",
     title: "Marketplace Features Buyers Expect",
-    excerpt: "Plan vendor onboarding, payments, moderation, reviews and trust-building features for a stronger marketplace launch.",
+    excerpt:
+      "Plan vendor onboarding, payments, moderation, reviews and trust-building features for a stronger marketplace launch.",
     category: "Marketplace",
     date: "2026-06-28",
     readTime: "5 min read",
-    author: "Hegrix Product Team",
-    keywords: "marketplace development, multi vendor marketplace features, marketplace platform",
+    author: "Hegrix",
+    keywords:
+      "marketplace development, multi vendor marketplace features, marketplace platform",
     heroLabel: "MKT",
     sections: [
       {
@@ -300,8 +326,16 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: "Features to plan early",
-        paragraphs: ["Some marketplace features are difficult to add late because they affect data models and workflows."],
-        points: ["Vendor registration and verification", "Product approval and moderation", "Commission and payout management", "Reviews, ratings and dispute workflows", "Seller dashboards and performance reporting"],
+        paragraphs: [
+          "Some marketplace features are difficult to add late because they affect data models and workflows.",
+        ],
+        points: [
+          "Vendor registration and verification",
+          "Product approval and moderation",
+          "Commission and payout management",
+          "Reviews, ratings and dispute workflows",
+          "Seller dashboards and performance reporting",
+        ],
       },
       {
         heading: "Launch with operational clarity",
@@ -314,12 +348,14 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "choose-software-development-partner",
     title: "How to Choose a Software Development Partner",
-    excerpt: "Questions to ask before investing in custom software, ecommerce, ERP, AI automation or a platform rebuild.",
+    excerpt:
+      "Questions to ask before investing in custom software, ecommerce, ERP, AI automation or a platform rebuild.",
     category: "Strategy",
     date: "2026-06-24",
     readTime: "5 min read",
-    author: "Hegrix Leadership Team",
-    keywords: "software development partner, custom software company, hire software development company",
+    author: "Hegrix",
+    keywords:
+      "software development partner, custom software company, hire software development company",
     heroLabel: "DEV",
     sections: [
       {
@@ -331,8 +367,16 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: "Questions worth asking",
-        paragraphs: ["Use discovery conversations to test clarity and delivery maturity."],
-        points: ["How will you validate requirements before development?", "How do you handle scope changes and priorities?", "What does the release and QA process look like?", "How will the system be maintained after launch?", "Can the architecture support future integrations?"],
+        paragraphs: [
+          "Use discovery conversations to test clarity and delivery maturity.",
+        ],
+        points: [
+          "How will you validate requirements before development?",
+          "How do you handle scope changes and priorities?",
+          "What does the release and QA process look like?",
+          "How will the system be maintained after launch?",
+          "Can the architecture support future integrations?",
+        ],
       },
       {
         heading: "Choose for the full lifecycle",

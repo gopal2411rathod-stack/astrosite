@@ -1,0 +1,274 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+  service: string;
+}
+
+const { service } = Astro.props;
+const forecast = [26, 50, 42, 63, 60, 82, 92];
+---
+
+<div class:list={["ai-preview", `ai-preview-${service}`]} aria-hidden="true">
+  {service === "ai-chatbots" && (
+    <div class="preview-window conversation">
+      <div class="preview-title">
+        <Icon name="chat" size={16} /> Support assistant
+      </div>
+      <span class="chat-question">Where is my order?</span>
+      <span class="chat-answer">Your order is out for delivery.</span>
+    </div>
+  )}
+  {service === "generative-ai" && (
+    <div class="preview-window draft">
+      <div class="preview-title">
+        <Icon name="ai" size={16} /> Release notes
+      </div>
+      <div class="draft-line"></div>
+      <div class="draft-line"></div>
+      <div class="draft-line short"></div>
+      <span class="preview-tag">
+        <Icon name="check" size={13} /> Draft ready
+      </span>
+    </div>
+  )}
+  {service === "machine-learning" && (
+    <div class="preview-window forecast">
+      <div class="preview-title">
+        <Icon name="chart" size={16} /> Demand forecast
+      </div>
+      <div class="forecast-bars">
+        {forecast.map((height) => (
+          <span style={`--bar-height:${height}%`} />
+        ))}
+      </div>
+    </div>
+  )}
+  {service === "computer-vision" && (
+    <div class="inspection">
+      <div class="inspection-target">
+        <Icon name="package" size={56} />
+      </div>
+      <span class="preview-tag">
+        <Icon name="check" size={13} /> Label verified
+      </span>
+    </div>
+  )}
+  {service === "nlp-solutions" && (
+    <div class="preview-window document">
+      <div class="preview-title">
+        <Icon name="search" size={16} /> Contract terms
+      </div>
+      <div class="draft-line"></div>
+      <div class="document-match">
+        Renewal date <Icon name="check" size={13} />
+      </div>
+      <div class="draft-line short"></div>
+    </div>
+  )}
+  {service === "workflow-automation" && (
+    <div class="automation-flow">
+      <div>
+        <span>
+          <Icon name="erp" size={22} />
+        </span>{" "}
+        Request
+      </div>
+      <div>
+        <span>
+          <Icon name="layers" size={22} />
+        </span>{" "}
+        Route
+      </div>
+      <div>
+        <span>
+          <Icon name="check" size={22} />
+        </span>{" "}
+        Approve
+      </div>
+    </div>
+  )}
+</div>
+
+<style>
+  .ai-preview {
+    display: grid;
+    place-items: center;
+    min-height: 152px;
+    aspect-ratio: 1.65;
+    padding: 14px;
+    overflow: hidden;
+    border-radius: 10px;
+    background:
+      radial-gradient(ellipse at 85% 90%, var(--blue-100), transparent 77%),
+      var(--soft);
+    color: var(--navy);
+    font-size: 0.72rem;
+    line-height: 1.35;
+  }
+
+  .ai-preview-generative-ai,
+  .ai-preview-workflow-automation {
+    background:
+      radial-gradient(
+          circle,
+          color-mix(in srgb, var(--brand) 22%, var(--paper)) 1px,
+          transparent 1px
+        )
+        center / 13px 13px,
+      var(--soft);
+  }
+
+  .ai-preview-computer-vision,
+  .ai-preview-machine-learning {
+    background:
+      linear-gradient(90deg, var(--line) 1px, transparent 1px) center / 24px
+        24px,
+      linear-gradient(var(--line) 1px, transparent 1px) center / 24px 24px,
+      var(--blue-100);
+  }
+
+  .preview-window {
+    display: grid;
+    width: min(100%, 226px);
+    gap: 9px;
+    padding: 13px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: var(--paper);
+    box-shadow: 0 9px 23px color-mix(in srgb, var(--navy) 11%, transparent);
+  }
+
+  .preview-title,
+  .preview-tag,
+  .document-match {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--brand-dark);
+    font-weight: 700;
+  }
+
+  .chat-question,
+  .chat-answer {
+    width: fit-content;
+    padding: 7px 9px;
+    border-radius: 8px;
+  }
+
+  .chat-question {
+    justify-self: end;
+    background: var(--blue-100);
+  }
+
+  .chat-answer {
+    background: var(--brand-dark);
+    color: var(--paper);
+  }
+
+  .draft-line {
+    height: 5px;
+    border-radius: 4px;
+    background: var(--line);
+  }
+
+  .draft-line.short {
+    width: 61%;
+  }
+
+  .preview-tag {
+    justify-self: start;
+    padding: 5px 8px;
+    border-radius: 5px;
+    background: var(--blue-100);
+  }
+
+  .forecast-bars {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    align-items: end;
+    gap: 7px;
+    height: 70px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .forecast-bars span {
+    height: var(--bar-height);
+    border-radius: 4px 4px 0 0;
+    background: color-mix(in srgb, var(--brand) 32%, var(--paper));
+  }
+
+  .forecast-bars span:nth-last-child(-n + 3) {
+    background: var(--brand);
+  }
+
+  .inspection {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+  }
+
+  .inspection-target {
+    display: grid;
+    place-items: center;
+    width: 103px;
+    aspect-ratio: 1.15;
+    border: 2px dashed var(--brand);
+    border-radius: 12px;
+    background: var(--paper);
+    color: var(--brand-dark);
+  }
+
+  .inspection .preview-tag {
+    justify-self: center;
+    background: var(--paper);
+  }
+
+  .document-match {
+    justify-content: space-between;
+    padding: 7px 9px;
+    border-radius: 5px;
+    background: var(--blue-100);
+  }
+
+  .automation-flow {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-items: center;
+    width: min(100%, 265px);
+  }
+
+  .automation-flow::before {
+    position: absolute;
+    inset: 25px 16% auto;
+    height: 2px;
+    background: var(--brand);
+    content: "";
+  }
+
+  .automation-flow div {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 7px;
+    font-weight: 700;
+  }
+
+  .automation-flow span {
+    display: grid;
+    place-items: center;
+    width: 51px;
+    height: 51px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: var(--paper);
+    color: var(--brand-dark);
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--navy) 8%, transparent);
+  }
+
+  .automation-flow div:last-child span {
+    background: var(--brand-dark);
+    color: var(--paper);
+  }
+</style>

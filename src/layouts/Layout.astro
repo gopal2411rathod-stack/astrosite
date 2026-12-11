@@ -1,131 +1,165 @@
 ---
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
+import Analytics from "../components/Analytics.astro";
 import "../styles/global.css";
-
 interface Props {
   title?: string;
   description?: string;
   keywords?: string;
   path?: string;
   schema?: Record<string, unknown> | Record<string, unknown>[];
+  noindex?: boolean;
+  article?: boolean;
+  breadcrumbParent?: { name: string; path: string };
+  breadcrumbLabel?: string;
+  hideBreadcrumb?: boolean;
 }
-
 const {
-  title = "Hegrix - Software, Commerce and AI Development Company",
-  description = "Hegrix builds premium custom software, ecommerce platforms, marketplaces, ERP, CRM, AI automation and mobile apps for growth-focused companies.",
-  keywords = "custom software development company, ecommerce development, AI automation, ERP CRM development",
+  title = "Hegrix | Odoo ERP, AI Automation & Custom Software",
+  description = "Hegrix engineers Odoo ERP solutions, custom software, AI automation and connected business platforms. Discuss your project with our team.",
   path = Astro.url.pathname,
   schema,
+  noindex = false,
+  article = false,
+  breadcrumbParent,
+  breadcrumbLabel = title.split("|")[0].trim(),
+  hideBreadcrumb = false,
 } = Astro.props;
-
-const siteUrl = "https://hegrix.com";
-const canonical = new URL(path, siteUrl).toString();
-const ogImage = new URL("/og-hegrix.svg", siteUrl).toString();
-const organizationSchema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "Hegrix",
-  url: siteUrl,
-  logo: new URL("/favicon.svg", siteUrl).toString(),
-  sameAs: [
-    "https://www.linkedin.com/company/hegrix",
-    "https://x.com/hegrix",
-  ],
-  contactPoint: {
-    "@type": "ContactPoint",
-    contactType: "sales",
-    email: "info@hegrix.com",
-  },
-};
-
-// Derive parent breadcrumb for section sub-pages (/solutions/*, /services/*, /industries/*)
-const pathSegments = path.replace(/^\/|\/$/g, "").split("/").filter(Boolean);
-const sectionLabels: Record<string, string> = {
-  solutions: "Solutions",
-  services: "Services",
-  industries: "Industries",
-  blog: "Blog",
-};
-
-const breadcrumbItems: { "@type": string; position: number; name: string; item: string }[] = [
-  { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+const site = "https://hegrix.com";
+const normalized = path === "/" ? "/" : path.replace(/\/+$/, "") + "/";
+const canonical = new URL(normalized, site).href;
+const segments = normalized.split("/").filter(Boolean);
+const parent = segments.length > 1 ? segments[0] : null;
+const label = (s: string) =>
+  s.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+const crumbs = [
+  { name: "Home", url: site + "/" },
+  ...(parent ? [{ name: label(parent), url: site + "/" + parent + "/" }] : []),
+  ...(breadcrumbParent
+    ? [{ name: breadcrumbParent.name, url: new URL(breadcrumbParent.path, site).href }]
+    : []),
+  ...(normalized !== "/" ? [{ name: breadcrumbLabel, url: canonical }] : []),
 ];
-
-if (path !== "/") {
-  if (pathSegments.length >= 2 && sectionLabels[pathSegments[0]]) {
-    breadcrumbItems.push({
-      "@type": "ListItem",
-      position: 2,
-      name: sectionLabels[pathSegments[0]],
-      item: new URL(`/${pathSegments[0]}/`, siteUrl).toString(),
-    });
-    breadcrumbItems.push({
-      "@type": "ListItem",
-      position: 3,
-      name: title.split("|")[0].replace("—", "").trim() || "Page",
-      item: canonical,
-    });
-  } else {
-    breadcrumbItems.push({
-      "@type": "ListItem",
-      position: 2,
-      name: title.split("|")[0].replace("Hegrix", "").replace("—", "").trim() || "Page",
-      item: canonical,
-    });
-  }
-}
-
-const breadcrumbSchema = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: breadcrumbItems,
-};
-
-
-const schemas = [organizationSchema, breadcrumbSchema, ...(Array.isArray(schema) ? schema : schema ? [schema] : [])];
+const supplied = Array.isArray(schema) ? schema : schema ? [schema] : [];
+const graph = [
+  {
+    "@type": "Organization",
+    "@id": site + "/#organization",
+    name: "Hegrix",
+    url: site + "/",
+    logo: site + "/images/logo.svg",
+    description:
+      "Hegrix engineers Odoo ERP solutions, custom software, AI automation and connected business platforms.",
+    email: "info@hegrix.com",
+    telephone: "+918238456194",
+  },
+  {
+    "@type": "WebSite",
+    "@id": site + "/#website",
+    url: site + "/",
+    name: "Hegrix",
+    publisher: { "@id": site + "/#organization" },
+    inLanguage: "en",
+  },
+  {
+    "@type": "WebPage",
+    "@id": canonical + "#webpage",
+    url: canonical,
+    name: title,
+    description,
+    inLanguage: "en",
+    isPartOf: { "@id": site + "/#website" },
+    about: { "@id": site + "/#organization" },
+  },
+  ...(normalized !== "/"
+    ? [
+        {
+          "@type": "BreadcrumbList",
+          itemListElement: crumbs.map((c, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name: c.name,
+            item: c.url,
+          })),
+        },
+      ]
+    : []),
+  ...supplied.map((s) => {
+    const { "@context": _context, ...rest } = s;
+    return rest;
+  }),
+];
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="google-site-verification" content="0PdCJrVlVfK2HMadEp1TR-hHOETIwb-gHtISAjZWyL4" />
-    <meta name="description" content={description} />
-    <meta name="keywords" content={keywords} />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
-    <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=3" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=3" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3" />
-    <link rel="shortcut icon" href="/favicon.ico?v=3" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
-
-    <meta property="og:type" content="website" />
+    <meta name="description" content={description} />
+    <meta
+      name="robots"
+      content={
+        noindex ? "noindex, follow" : "index, follow, max-image-preview:large"
+      }
+    />
+    <meta
+      name="google-site-verification"
+      content="0PdCJrVlVfK2HMadEp1TR-hHOETIwb-gHtISAjZWyL4"
+    />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0075cd" />
+    <meta property="og:type" content={article ? "article" : "website"} />
     <meta property="og:site_name" content="Hegrix" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={ogImage} />
-
+    <meta property="og:image" content={site + "/og-hegrix.png"} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Hegrix — intelligent software and connected operations"
+    />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImage} />
-
-    <script type="application/ld+json" set:html={JSON.stringify(schemas)} />
+    <meta name="twitter:image" content={site + "/og-hegrix.png"} />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@graph": graph,
+      }).replace(/</g, "\\u003c")}
+    />
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <Navbar />
-    <main id="main">
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
+    <slot name="header"><Navbar /></slot>
+    <main id="main" tabindex="-1">
+      {!hideBreadcrumb && normalized !== "/" && (
+        <nav class="container breadcrumb" aria-label="Breadcrumb">
+          {crumbs.map((c, i) => (
+            <>
+              {i > 0 && <span aria-hidden="true">/</span>}
+              {i === crumbs.length - 1 ? (
+                <span aria-current="page">{c.name}</span>
+              ) : (
+                <a href={new URL(c.url).pathname}>{c.name}</a>
+              )}
+            </>
+          ))}
+        </nav>
+      )}
       <slot />
     </main>
     <Footer />
+    <Analytics />
   </body>
 </html>

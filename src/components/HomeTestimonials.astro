@@ -1,0 +1,338 @@
+---
+import Icon from "./Icon.astro";
+import { clientTestimonials, demoTestimonials } from "../data/home";
+
+const showingDemos = clientTestimonials.length === 0;
+const reviews = showingDemos ? demoTestimonials : clientTestimonials;
+---
+
+<section
+  class="home-section home-testimonials"
+  id="home-testimonials"
+  aria-labelledby="home-testimonials-title"
+>
+  <div class="container">
+    <div class="home-section-head testimonial-heading">
+      <div>
+        <h2 id="home-testimonials-title">Customer reviews</h2>
+        {showingDemos && (
+          <p class="testimonial-disclosure">
+            Fictional reviews for design preview.
+          </p>
+        )}
+      </div>
+      <div class="testimonial-controls" hidden>
+        <button
+          type="button"
+          aria-label="Previous review"
+          aria-controls="testimonial-track"
+          aria-disabled="true"
+        >
+          <Icon size={19} />
+        </button>
+        <button
+          type="button"
+          aria-label="Next review"
+          aria-controls="testimonial-track"
+          aria-disabled="false"
+        >
+          <Icon size={19} />
+        </button>
+      </div>
+    </div>
+    <ul
+      class="testimonial-track"
+      id="testimonial-track"
+      role="list"
+      tabindex="0"
+      aria-label="Customer review cards"
+    >
+      {reviews.map(({ quote, name, company, role, logo, portrait }) => (
+        <li>
+          <figure class="testimonial-card">
+            <div class="testimonial-card-top">
+              <span class="testimonial-mark" aria-hidden="true">
+                “
+              </span>
+              {showingDemos ? (
+                <span class="testimonial-demo">Demo review</span>
+              ) : (
+                logo && (
+                  <img
+                    class="testimonial-logo"
+                    src={logo}
+                    width="112"
+                    height="40"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )
+              )}
+            </div>
+            <blockquote>
+              <p>{quote}</p>
+            </blockquote>
+            <figcaption>
+              {portrait ? (
+                <img
+                  class="testimonial-portrait"
+                  src={portrait}
+                  width="46"
+                  height="46"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <span class="testimonial-initials" aria-hidden="true">
+                  {name
+                    .split(/\s+/)
+                    .slice(0, 2)
+                    .map((word) => word[0])
+                    .join("")}
+                </span>
+              )}
+              <div>
+                <strong>{name}</strong>
+                <span>{role ? `${role}, ${company}` : company}</span>
+              </div>
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  const track = document.querySelector<HTMLElement>(".testimonial-track");
+  const controls = document.querySelector<HTMLElement>(".testimonial-controls");
+  const previous =
+    controls?.querySelector<HTMLButtonElement>("button:first-child");
+  const next = controls?.querySelector<HTMLButtonElement>("button:last-child");
+
+  if (track && controls && previous && next && track.children.length > 1) {
+    const update = () => {
+      const end = track.scrollWidth - track.clientWidth;
+      controls.hidden = end < 2;
+      previous.setAttribute("aria-disabled", String(track.scrollLeft < 2));
+      next.setAttribute("aria-disabled", String(track.scrollLeft >= end - 2));
+    };
+
+    const step = (direction: number) => {
+      const gap = parseFloat(getComputedStyle(track).columnGap);
+      track.scrollBy({
+        left:
+          direction * (track.children[0].getBoundingClientRect().width + gap),
+      });
+    };
+
+    previous.addEventListener("click", () => {
+      if (previous.getAttribute("aria-disabled") === "false") step(-1);
+    });
+    next.addEventListener("click", () => {
+      if (next.getAttribute("aria-disabled") === "false") step(1);
+    });
+    track.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      step(event.key === "ArrowLeft" ? -1 : 1);
+    });
+    track.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  }
+</script>
+
+<style>
+  .home-testimonials {
+    background:
+      radial-gradient(ellipse at 90% 15%, var(--blue-100), transparent 60%),
+      var(--paper);
+  }
+
+  .testimonial-heading {
+    margin-bottom: 23px;
+  }
+
+  .testimonial-heading h2 {
+    max-width: none;
+  }
+
+  .testimonial-disclosure {
+    margin-top: 8px;
+    font-size: 0.87rem;
+  }
+
+  .testimonial-controls {
+    display: flex;
+    gap: 8px;
+  }
+
+  .testimonial-controls button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--paper);
+    color: var(--brand-dark);
+  }
+
+  .testimonial-controls button:first-child :global(svg) {
+    transform: rotate(180deg);
+  }
+
+  .testimonial-controls button[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  .testimonial-controls button[aria-disabled="false"]:hover {
+    border-color: var(--brand);
+    background: var(--blue-100);
+  }
+
+  .testimonial-track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: clamp(300px, 41%, 530px);
+    gap: clamp(14px, 2vw, 26px);
+    padding: 2px 2px 12px;
+    margin: 0 -2px;
+    list-style: none;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-padding-inline: 2px;
+    scroll-snap-type: x mandatory;
+    scrollbar-color: var(--line) transparent;
+    scrollbar-width: thin;
+  }
+
+  .testimonial-track > li {
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  .testimonial-track:focus-visible {
+    outline: 2px solid var(--brand-dark);
+    outline-offset: 4px;
+  }
+
+  .testimonial-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    gap: 18px;
+    padding: clamp(20px, 3vw, 39px);
+    margin: 0;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: var(--paper);
+    box-shadow: 0 5px 13px color-mix(in srgb, var(--navy) 5%, transparent);
+  }
+
+  .testimonial-card-top {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 15px;
+  }
+
+  .testimonial-mark {
+    display: block;
+    height: 46px;
+    color: var(--brand);
+    font:
+      700 5.4rem/0.95 Georgia,
+      serif;
+  }
+
+  .testimonial-logo {
+    width: 112px;
+    height: 40px;
+    padding: 6px 8px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--soft);
+    object-fit: contain;
+  }
+
+  .testimonial-demo {
+    padding: 5px 9px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--soft);
+    color: var(--muted);
+    font-size: 0.73rem;
+    font-weight: 650;
+  }
+
+  .testimonial-card blockquote {
+    margin: 0;
+  }
+
+  .testimonial-card blockquote p {
+    color: var(--ink);
+    font-size: clamp(1rem, 1.5vw, 1.16rem);
+    line-height: 1.65;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+
+  .testimonial-card figcaption {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .testimonial-card figcaption div {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .testimonial-portrait,
+  .testimonial-initials {
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .testimonial-initials {
+    display: grid;
+    place-items: center;
+    color: var(--brand-dark);
+    background: var(--blue-100);
+    font-weight: 700;
+  }
+
+  .testimonial-card strong {
+    color: var(--navy);
+    font-size: 1rem;
+  }
+
+  @media (max-width: 700px) {
+    .testimonial-track {
+      grid-auto-columns: min(91%, 470px);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .testimonial-track {
+      scroll-behavior: smooth;
+    }
+  }
+</style>

@@ -1,0 +1,115 @@
+---
+import Icon from "../Icon.astro";
+import RetailDashboard from "../RetailDashboard.astro";
+const workflow = [
+  ["Customer order", "A shopper places an order in-store or online."],
+  ["POS or eCommerce", "The sales channel captures the transaction."],
+  ["Central retail ERP", "The platform applies shared order rules."],
+  ["Inventory & warehouse", "Stock and fulfillment records update."],
+  ["CRM & loyalty", "Purchase history and rewards reflect the order."],
+  ["Accounting", "Finance records the sale and payment."],
+  ["Management reporting", "Dashboards bring the activity into view."],
+];
+const outcomes = [
+  "See stock and sales across stores",
+  "Make stock counts and transfers easier to control",
+  "Reduce duplicate data entry",
+  "Get to operational reports faster",
+  "Coordinate store and warehouse work",
+  "Give teams consistent customer and order information",
+];
+---
+
+<section id="product" class="r-section r-tinted">
+  <div class="r-wrap">
+    <div class="r-heading">
+      <p class="r-kicker">The platform</p>
+      <h2>Everything your retail business needs, connected.</h2>
+      <p>
+        Retail360 brings retail operations into one system. Follow a sale as it
+        moves from checkout to stock, customer records and finance.
+      </p>
+    </div>
+    <ol class="r-workflow">
+      {workflow.map(([title, copy]) => (
+        <li>
+          <h3>{title}</h3>
+          <p>{copy}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="r-section-note">
+      Sync timing and offline behavior depend on your configuration and
+      connectivity.
+    </p>
+  </div>
+</section>
+
+<section class="r-section r-dark">
+  <div class="r-wrap r-split">
+    <div class="r-heading">
+      <p class="r-kicker">Omnichannel operations</p>
+      <h2>One order flow across channels.</h2>
+      <p>
+        Give store, warehouse and management teams a common view of orders and
+        availability. Shared records make handoffs easier and bring channel
+        reporting together.
+      </p>
+    </div>
+    <ol class="r-channel-flow">
+      <li>
+        <span>
+          <Icon name="scan" size={17} /> Store POS
+        </span>
+        <span>
+          <Icon name="globe" size={17} /> Online store
+        </span>
+      </li>
+      <li class="r-flow-center">
+        <span>
+          <Icon name="layers" size={21} /> Central retail ERP
+        </span>
+      </li>
+      <li>
+        <span>Inventory</span>
+        <span>Orders</span>
+        <span>CRM</span>
+        <span>Accounting</span>
+      </li>
+      <li>
+        <span>Store, warehouse and management teams</span>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="analytics" class="r-section r-tinted">
+  <div class="r-wrap">
+    <div class="r-heading">
+      <p class="r-kicker">Management reporting</p>
+      <h2>See how your stores are performing.</h2>
+      <p>
+        Track sales, gross margin, order value and stock in a shared view. Use
+        store and product comparisons to decide where to look next.
+      </p>
+    </div>
+    <RetailDashboard detailed />
+  </div>
+</section>
+
+<section class="r-section r-tinted">
+  <div class="r-wrap r-split">
+    <div class="r-heading">
+      <p class="r-kicker">Business outcomes</p>
+      <h2>Give each team a clearer view of the business.</h2>
+    </div>
+    <ul class="r-outcomes">
+      {outcomes.map((outcome) => (
+        <li>
+          <Icon name="check" size={19} />
+          {outcome}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
